@@ -93,6 +93,9 @@ const SERVER_MESSAGE_KEYS = {
   'Compra no encontrada': 'errors.server.purchaseNotFound',
   'No tienes acceso al módulo de inversiones':
     'errors.server.investmentsNoAccess',
+  // Scheduled payments
+  'La fecha de fin no puede ser anterior a la fecha de inicio':
+    'errors.server.endDateBeforeStart',
 };
 
 /**
