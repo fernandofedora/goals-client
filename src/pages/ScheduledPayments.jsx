@@ -5,6 +5,7 @@ import Button from '../components/ui/button';
 import PageHeader from '../components/ui/page-header';
 import Input from '../components/ui/input';
 import Select from '../components/ui/select';
+import Switch from '../components/ui/switch';
 import { toast } from 'sonner';
 import { cn } from '../lib/utils';
 import { useCurrency } from '../context/CurrencyContext';
@@ -40,8 +41,16 @@ const EMPTY_FORM = {
   description: '',
   startDate: '',
   endDate: '',
+  noEndDate: false,
   specificDay: '',
 };
+
+// 'YYYY-MM-DD' (DATEONLY) → short local date, read as a calendar day.
+const formatDay = (dateStr) =>
+  new Date(String(dateStr).slice(0, 10) + 'T00:00:00').toLocaleDateString(
+    intlLocale(),
+    { month: 'short', day: 'numeric', year: 'numeric' },
+  );
 
 // ── Field wrapper ─────────────────────────────────────────────────────────────
 function Field({ label, children, required }) {
@@ -202,6 +211,7 @@ export default function ScheduledPayments() {
         ? String(payment.startDate).slice(0, 10)
         : '',
       endDate: payment.endDate ? String(payment.endDate).slice(0, 10) : '',
+      noEndDate: !payment.endDate,
       specificDay: payment.specificDay ?? '',
     });
     setIsFormOpen(true);
@@ -214,8 +224,11 @@ export default function ScheduledPayments() {
       return;
     }
     try {
+      const { noEndDate, ...fields } = formState;
       const payload = {
-        ...formState,
+        ...fields,
+        // null = no end date: the payment runs until it is paused.
+        endDate: noEndDate ? null : fields.endDate || null,
         amount: parseFloat(formState.amount || 0),
         CategoryId: formState.CategoryId || null,
         CardId:
@@ -510,13 +523,7 @@ export default function ScheduledPayments() {
                     <span>
                       {t('scheduledPayments.nextDue', {
                         date: payment.nextDueDate
-                          ? new Date(
-                              payment.nextDueDate + 'T00:00:00',
-                            ).toLocaleDateString(intlLocale(), {
-                              month: 'short',
-                              day: 'numeric',
-                              year: 'numeric',
-                            })
+                          ? formatDay(payment.nextDueDate)
                           : '—',
                       })}
                     </span>
@@ -529,6 +536,20 @@ export default function ScheduledPayments() {
                       <span className="capitalize">
                         {periodLabel(payment.period)}
                       </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+                      {payment.endDate ? (
+                        <span>
+                          {t('scheduledPayments.until', {
+                            date: formatDay(payment.endDate),
+                          })}
+                        </span>
+                      ) : (
+                        <>
+                          <span aria-hidden="true">∞</span>
+                          <span>{t('scheduledPayments.indefinite')}</span>
+                        </>
+                      )}
                     </div>
                     {category && (
                       <div className="flex items-center gap-1.5 col-span-2">
@@ -730,16 +751,39 @@ export default function ScheduledPayments() {
             />
           </Field>
 
-          {/* End Date */}
-          <Field label={t('scheduledPayments.endDate')} required>
-            <Input
-              name="endDate"
-              type="date"
-              value={formState.endDate}
-              onChange={handleInputChange}
-              required
-            />
-          </Field>
+          {/* End Date (optional: "no end date" runs until paused) */}
+          <div className="flex flex-col gap-2">
+            <Field
+              label={t('scheduledPayments.endDate')}
+              required={!formState.noEndDate}
+            >
+              <Input
+                name="endDate"
+                type="date"
+                value={formState.endDate}
+                onChange={handleInputChange}
+                min={formState.startDate || undefined}
+                disabled={formState.noEndDate}
+                required={!formState.noEndDate}
+              />
+            </Field>
+            <label className="flex items-center gap-2.5 cursor-pointer w-fit min-h-11 sm:min-h-0">
+              <Switch
+                checked={formState.noEndDate}
+                onCheckedChange={(checked) =>
+                  setFormState((prev) => ({
+                    ...prev,
+                    noEndDate: checked,
+                    endDate: checked ? '' : prev.endDate,
+                  }))
+                }
+                aria-label={t('scheduledPayments.noEndDate')}
+              />
+              <span className="text-sm text-[var(--foreground)]">
+                {t('scheduledPayments.noEndDate')}
+              </span>
+            </label>
+          </div>
 
           {/* Description */}
           <div className="sm:col-span-2">
