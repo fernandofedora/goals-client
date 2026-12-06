@@ -561,8 +561,6 @@
     "income": "Ingreso",
     "amountLabel": "Monto ({{symbol}})",
     "period": "Periodo",
-    "specificDay": "Día específico (opcional)",
-    "specificDayPlaceholder": "ej. 15",
     "category": "Categoría",
     "selectCategory": "Selecciona una categoría",
     "startDate": "Fecha de inicio",

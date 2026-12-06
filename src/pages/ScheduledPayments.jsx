@@ -42,7 +42,6 @@ const EMPTY_FORM = {
   startDate: '',
   endDate: '',
   noEndDate: false,
-  specificDay: '',
 };
 
 // 'YYYY-MM-DD' (DATEONLY) → short local date, read as a calendar day.
@@ -212,7 +211,6 @@ export default function ScheduledPayments() {
         : '',
       endDate: payment.endDate ? String(payment.endDate).slice(0, 10) : '',
       noEndDate: !payment.endDate,
-      specificDay: payment.specificDay ?? '',
     });
     setIsFormOpen(true);
   };
@@ -237,9 +235,6 @@ export default function ScheduledPayments() {
           formState.paymentMethod === 'account'
             ? formState.AccountId || null
             : null,
-        specificDay: formState.specificDay
-          ? parseInt(formState.specificDay)
-          : null,
       };
       if (editingId) {
         await api.put(`/scheduled-payments/${editingId}`, payload);
@@ -706,19 +701,6 @@ export default function ScheduledPayments() {
                 {t('scheduledPayments.periods.yearly')}
               </option>
             </Select>
-          </Field>
-
-          {/* Specific Day */}
-          <Field label={t('scheduledPayments.specificDay')}>
-            <Input
-              name="specificDay"
-              type="number"
-              min="1"
-              max="31"
-              value={formState.specificDay}
-              onChange={handleInputChange}
-              placeholder={t('scheduledPayments.specificDayPlaceholder')}
-            />
           </Field>
 
           {/* Category */}
