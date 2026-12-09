@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import api from '../../api';
 import Input from '../../components/ui/input';
 import Button from '../../components/ui/button';
-import ConfirmDialog from '../../components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { useCurrency } from '../../context/CurrencyContext';
+import useLinkedDelete from '../../hooks/useLinkedDelete';
 import {
   Field,
   SectionCard,
@@ -31,7 +31,6 @@ export default function SettingsAccounts() {
     color: '#a3e635',
     initialBalance: '',
   });
-  const [deleteAccountId, setDeleteAccountId] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -46,6 +45,8 @@ export default function SettingsAccounts() {
     load();
   }, [load]);
 
+  const linkedDelete = useLinkedDelete('accounts', load);
+
   const addAccount = async (e) => {
     e.preventDefault();
     try {
@@ -56,17 +57,6 @@ export default function SettingsAccounts() {
       load();
     } catch {
       toast.error(t('settings.accounts.addFailed'));
-    }
-  };
-
-  const confirmDeleteAccount = async () => {
-    try {
-      await api.delete(`/accounts/${deleteAccountId}`);
-      setDeleteAccountId(null);
-      toast.success(t('settings.accounts.deleted'));
-      load();
-    } catch {
-      toast.error(t('settings.accounts.deleteFailed'));
     }
   };
 
@@ -92,18 +82,7 @@ export default function SettingsAccounts() {
 
   return (
     <>
-      <ConfirmDialog
-        open={deleteAccountId !== null}
-        onOpenChange={(o) => {
-          if (!o) setDeleteAccountId(null);
-        }}
-        title={t('settings.accounts.deleteTitle')}
-        description={t('settings.accounts.deleteDescription')}
-        confirmText={t('common.delete')}
-        cancelText={t('common.cancel')}
-        onConfirm={confirmDeleteAccount}
-        onCancel={() => setDeleteAccountId(null)}
-      />
+      {linkedDelete.dialog}
 
       <SectionCard
         title={t('settings.accounts.title')}
@@ -254,6 +233,11 @@ export default function SettingsAccounts() {
                           <span className="font-semibold text-base leading-tight">
                             {account.name}
                           </span>
+                          {account.isHidden && (
+                            <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-white/20">
+                              {t('settings.inUse.hiddenBadge')}
+                            </span>
+                          )}
                         </div>
                         <p className="text-[13px] text-white/80 mt-0.5">
                           {t('settings.accounts.initial')}:{' '}
@@ -272,7 +256,7 @@ export default function SettingsAccounts() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setDeleteAccountId(account.id)}
+                          onClick={() => linkedDelete.request(account)}
                           title={t('settings.accounts.deleteAccount')}
                           aria-label={t('settings.accounts.deleteAccount')}
                           className="inline-flex items-center justify-center size-11 sm:size-8 rounded-lg transition-colors cursor-pointer text-white/80 hover:bg-white/20 active:bg-white/30"
