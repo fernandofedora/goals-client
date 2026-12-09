@@ -14,6 +14,7 @@ import SettingsRules from './pages/settings/SettingsRules';
 import SettingsTags from './pages/settings/SettingsTags';
 import SettingsCards from './pages/settings/SettingsCards';
 import SavingPlan from './pages/SavingPlan';
+import Debts from './pages/Debts';
 import Accounts from './pages/Accounts';
 import AccountDetail from './pages/AccountDetail';
 import Profile from './pages/Profile';
@@ -167,6 +168,14 @@ export default function App() {
                     element={
                       <ProtectedRoute>
                         <SavingPlan />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route
+                    path="/plans/debts"
+                    element={
+                      <ProtectedRoute>
+                        <Debts />
                       </ProtectedRoute>
                     }
                   />

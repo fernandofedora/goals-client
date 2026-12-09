@@ -45,6 +45,7 @@
     "hideAmounts": "Hide amounts",
     "showAmounts": "Show amounts",
     "savings": "Savings",
+    "debts": "Debts",
     "more": "More",
     "main": "Main navigation",
     "theme": "Theme",
@@ -841,6 +842,178 @@
       "completed": "Completed"
     }
   },
+  "debts": {
+    "title": "Debts",
+    "subtitle": "What you're owed and what you owe, payment by payment",
+    "newDebt": "+ New debt",
+    "tabs": {
+      "owed_to_me": "Owed to me",
+      "i_owe": "I owe"
+    },
+    "tabTotal": "{{amount}} outstanding",
+    "loading": "Loading debts…",
+    "loadFailed": "Couldn't load your debts.",
+    "empty": {
+      "owed_to_me": {
+        "title": "Nobody owes you money",
+        "hint": "Record a loan to track how much has been paid back."
+      },
+      "i_owe": {
+        "title": "No debts recorded",
+        "hint": "Record a debt to track your payments until it's paid off."
+      }
+    },
+    "status": {
+      "on_track": "On track",
+      "ahead": "Ahead",
+      "behind": "Behind",
+      "completed": "Paid off",
+      "archived": "Archived"
+    },
+    "form": {
+      "newTitle": "New debt",
+      "editTitle": "Edit debt",
+      "direction": "Type",
+      "directionHint": {
+        "owed_to_me": "I lent money",
+        "i_owe": "I borrowed money"
+      },
+      "name": "Name",
+      "namePlaceholder": {
+        "owed_to_me": "e.g. Loan to Maria",
+        "i_owe": "e.g. Bank loan"
+      },
+      "counterparty": {
+        "owed_to_me": "Who owes you (optional)",
+        "i_owe": "Who you owe (optional)"
+      },
+      "counterpartyPlaceholder": {
+        "owed_to_me": "e.g. Maria",
+        "i_owe": "e.g. Central Bank"
+      },
+      "principal": "Debt amount ({{symbol}})",
+      "initialPaid": "Already paid ({{symbol}})",
+      "initialPaidHint": {
+        "owed_to_me": "What you'd been paid back before recording it.",
+        "i_owe": "What you'd already paid before recording it."
+      },
+      "startDate": "Start date",
+      "dueDate": "Due date (optional)",
+      "noDueDate": "No due date",
+      "note": "Note (optional)",
+      "saving": "Saving…",
+      "create": "Create debt",
+      "errors": {
+        "name": "Enter a name for the debt.",
+        "amount": "Enter an amount above 0, with up to 2 decimals.",
+        "initialPaid": "The amount already paid isn't valid.",
+        "initialPaidTooHigh": "The amount already paid can't exceed the debt.",
+        "startDate": "Pick the start date.",
+        "dueBeforeStart": "The due date can't be before the start date."
+      }
+    },
+    "toast": {
+      "created": "Debt created",
+      "updated": "Debt updated",
+      "saveFailed": "Couldn't save the debt",
+      "archived": "Debt archived",
+      "unarchived": "Debt reactivated",
+      "deleted": "Debt deleted",
+      "deleteFailed": "Couldn't delete the debt",
+      "paymentAdded": "Payment recorded",
+      "paymentUpdated": "Payment updated",
+      "paymentDeleted": "Payment deleted",
+      "paymentFailed": "Couldn't save the payment",
+      "paymentDeleteFailed": "Couldn't delete the payment"
+    },
+    "summary": {
+      "paid": {
+        "owed_to_me": "Received",
+        "i_owe": "Paid"
+      },
+      "remainingLabel": "Outstanding",
+      "payments": "Payments",
+      "lastPayment": "Last payment",
+      "with": {
+        "owed_to_me": "Owed by {{name}}",
+        "i_owe": "Owed to {{name}}"
+      },
+      "ringLabel": {
+        "owed_to_me": "received",
+        "i_owe": "paid"
+      },
+      "since": "Since {{date}}",
+      "dueOn": "Due {{date}}",
+      "suggestedMonthly": "Suggested: {{amount}}/month",
+      "total": "Total: {{amount}}",
+      "paidOff": {
+        "owed_to_me": "Fully paid back",
+        "i_owe": "Debt paid off"
+      },
+      "remaining": "{{amount}} outstanding"
+    },
+    "actions": {
+      "edit": "Edit debt",
+      "archive": "Archive debt",
+      "unarchive": "Reactivate debt",
+      "delete": "Delete debt"
+    },
+    "payment": {
+      "addTitle": {
+        "owed_to_me": "Record a payment received",
+        "i_owe": "Record a payment"
+      },
+      "editTitle": "Edit payment",
+      "maxHint": "Outstanding: {{amount}}",
+      "maxEditHint": "Maximum for this payment: {{amount}}",
+      "paidOffHint": {
+        "owed_to_me": "You've been paid back in full. Nothing is outstanding.",
+        "i_owe": "You've paid it all. Nothing is outstanding."
+      },
+      "amount": "Amount ({{symbol}})",
+      "date": "Date",
+      "note": "Note (optional)",
+      "notePlaceholder": "e.g. Bank transfer",
+      "payAll": {
+        "owed_to_me": "Paid in full",
+        "i_owe": "Pay it all"
+      },
+      "saving": "Saving…",
+      "update": "Update payment",
+      "add": {
+        "owed_to_me": "Record payment received",
+        "i_owe": "Record payment"
+      },
+      "errors": {
+        "amount": "Enter an amount above 0, with up to 2 decimals.",
+        "tooHigh": "The payment can't exceed what's outstanding ({{amount}}).",
+        "date": "Pick the payment date."
+      }
+    },
+    "history": {
+      "title": "Payment history",
+      "records_one": "{{count}} payment",
+      "records_other": "{{count}} payments",
+      "show": "Show",
+      "perPage": "per page",
+      "empty": "No payments yet.",
+      "emptyHint": "Record the first one with the form above.",
+      "colDate": "Date",
+      "colNote": "Note",
+      "colAmount": "Amount",
+      "page": "Page {{page}} of {{total}}",
+      "prev": "← Previous",
+      "next": "Next →",
+      "edit": "Edit payment",
+      "delete": "Delete payment"
+    },
+    "confirm": {
+      "deleteDebtTitle": "Delete debt",
+      "deleteDebtDesc": "The debt and all its payments will be deleted. This can't be undone.",
+      "deletePaymentTitle": "Delete payment",
+      "deletePaymentDesc": "The payment will be removed from the debt's progress. This can't be undone."
+    }
+  },
   "accountsPage": {
     "title": "Accounts",
     "subtitle": "Manage credit cards and bank accounts",
@@ -1255,7 +1428,11 @@
       "twoFactorUnavailable": "Two-step verification is not available yet.",
       "twoFactorAlreadyOn": "Two-step verification is already on.",
       "investmentNotEnoughShares": "You didn't have that many shares to sell on that date.",
-      "investmentDividendAmount": "Enter the amount received."
+      "investmentDividendAmount": "Enter the amount received.",
+      "debtNotFound": "Debt not found.",
+      "debtPaymentNotFound": "Payment not found.",
+      "debtPaymentTooHigh": "The payment exceeds the outstanding balance.",
+      "debtBelowPaid": "The amount can't be lower than what's already been paid."
     }
   },
   "quickAdd": {

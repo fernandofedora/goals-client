@@ -45,6 +45,7 @@
     "hideAmounts": "Ocultar montos",
     "showAmounts": "Mostrar montos",
     "savings": "Ahorro",
+    "debts": "Deudas",
     "more": "Más",
     "main": "Navegación principal",
     "theme": "Tema",
@@ -841,6 +842,178 @@
       "completed": "Completada"
     }
   },
+  "debts": {
+    "title": "Deudas",
+    "subtitle": "Lo que te deben y lo que debes, con cada abono",
+    "newDebt": "+ Nueva deuda",
+    "tabs": {
+      "owed_to_me": "Me deben",
+      "i_owe": "Yo debo"
+    },
+    "tabTotal": "{{amount}} pendiente",
+    "loading": "Cargando deudas…",
+    "loadFailed": "No se pudieron cargar las deudas.",
+    "empty": {
+      "owed_to_me": {
+        "title": "Nadie te debe dinero",
+        "hint": "Registra un préstamo para seguir cuánto te van devolviendo."
+      },
+      "i_owe": {
+        "title": "No tienes deudas registradas",
+        "hint": "Registra una deuda para seguir tus pagos hasta saldarla."
+      }
+    },
+    "status": {
+      "on_track": "Al día",
+      "ahead": "Adelantada",
+      "behind": "Atrasada",
+      "completed": "Saldada",
+      "archived": "Archivada"
+    },
+    "form": {
+      "newTitle": "Nueva deuda",
+      "editTitle": "Editar deuda",
+      "direction": "Tipo",
+      "directionHint": {
+        "owed_to_me": "Presté dinero",
+        "i_owe": "Me prestaron dinero"
+      },
+      "name": "Nombre",
+      "namePlaceholder": {
+        "owed_to_me": "ej. Préstamo a María",
+        "i_owe": "ej. Préstamo del banco"
+      },
+      "counterparty": {
+        "owed_to_me": "Quién te debe (opcional)",
+        "i_owe": "A quién le debes (opcional)"
+      },
+      "counterpartyPlaceholder": {
+        "owed_to_me": "ej. María",
+        "i_owe": "ej. Banco Central"
+      },
+      "principal": "Monto de la deuda ({{symbol}})",
+      "initialPaid": "Ya pagado ({{symbol}})",
+      "initialPaidHint": {
+        "owed_to_me": "Lo que ya te habían devuelto antes de registrarla.",
+        "i_owe": "Lo que ya habías pagado antes de registrarla."
+      },
+      "startDate": "Fecha de inicio",
+      "dueDate": "Fecha límite (opcional)",
+      "noDueDate": "Sin fecha límite",
+      "note": "Nota (opcional)",
+      "saving": "Guardando…",
+      "create": "Crear deuda",
+      "errors": {
+        "name": "Escribe un nombre para la deuda.",
+        "amount": "Escribe un monto mayor que 0, con hasta 2 decimales.",
+        "initialPaid": "El monto ya pagado no es válido.",
+        "initialPaidTooHigh": "Lo ya pagado no puede superar el monto de la deuda.",
+        "startDate": "Elige la fecha de inicio.",
+        "dueBeforeStart": "La fecha límite no puede ser anterior a la de inicio."
+      }
+    },
+    "toast": {
+      "created": "Deuda creada",
+      "updated": "Deuda actualizada",
+      "saveFailed": "No se pudo guardar la deuda",
+      "archived": "Deuda archivada",
+      "unarchived": "Deuda reactivada",
+      "deleted": "Deuda eliminada",
+      "deleteFailed": "No se pudo eliminar la deuda",
+      "paymentAdded": "Abono registrado",
+      "paymentUpdated": "Abono actualizado",
+      "paymentDeleted": "Abono eliminado",
+      "paymentFailed": "No se pudo guardar el abono",
+      "paymentDeleteFailed": "No se pudo eliminar el abono"
+    },
+    "summary": {
+      "paid": {
+        "owed_to_me": "Cobrado",
+        "i_owe": "Pagado"
+      },
+      "remainingLabel": "Pendiente",
+      "payments": "Abonos",
+      "lastPayment": "Último abono",
+      "with": {
+        "owed_to_me": "Te debe: {{name}}",
+        "i_owe": "Le debes a: {{name}}"
+      },
+      "ringLabel": {
+        "owed_to_me": "cobrado",
+        "i_owe": "pagado"
+      },
+      "since": "Desde el {{date}}",
+      "dueOn": "Vence el {{date}}",
+      "suggestedMonthly": "Sugerido: {{amount}}/mes",
+      "total": "Total: {{amount}}",
+      "paidOff": {
+        "owed_to_me": "Te pagaron todo",
+        "i_owe": "Deuda saldada"
+      },
+      "remaining": "{{amount}} pendiente"
+    },
+    "actions": {
+      "edit": "Editar deuda",
+      "archive": "Archivar deuda",
+      "unarchive": "Reactivar deuda",
+      "delete": "Eliminar deuda"
+    },
+    "payment": {
+      "addTitle": {
+        "owed_to_me": "Registrar un pago recibido",
+        "i_owe": "Registrar un pago"
+      },
+      "editTitle": "Editar abono",
+      "maxHint": "Saldo pendiente: {{amount}}",
+      "maxEditHint": "Máximo para este abono: {{amount}}",
+      "paidOffHint": {
+        "owed_to_me": "Ya te pagaron todo. No hay saldo pendiente.",
+        "i_owe": "Ya pagaste todo. No hay saldo pendiente."
+      },
+      "amount": "Monto ({{symbol}})",
+      "date": "Fecha",
+      "note": "Nota (opcional)",
+      "notePlaceholder": "ej. Transferencia",
+      "payAll": {
+        "owed_to_me": "Cobrar todo",
+        "i_owe": "Pagar todo"
+      },
+      "saving": "Guardando…",
+      "update": "Actualizar abono",
+      "add": {
+        "owed_to_me": "Registrar pago recibido",
+        "i_owe": "Registrar pago"
+      },
+      "errors": {
+        "amount": "Escribe un monto mayor que 0, con hasta 2 decimales.",
+        "tooHigh": "El abono no puede superar el saldo pendiente ({{amount}}).",
+        "date": "Elige la fecha del abono."
+      }
+    },
+    "history": {
+      "title": "Historial de abonos",
+      "records_one": "{{count}} abono",
+      "records_other": "{{count}} abonos",
+      "show": "Mostrar",
+      "perPage": "por página",
+      "empty": "Aún no hay abonos.",
+      "emptyHint": "Registra el primero con el formulario de arriba.",
+      "colDate": "Fecha",
+      "colNote": "Nota",
+      "colAmount": "Monto",
+      "page": "Página {{page}} de {{total}}",
+      "prev": "← Anterior",
+      "next": "Siguiente →",
+      "edit": "Editar abono",
+      "delete": "Eliminar abono"
+    },
+    "confirm": {
+      "deleteDebtTitle": "Eliminar deuda",
+      "deleteDebtDesc": "Se eliminarán la deuda y todos sus abonos. No se puede deshacer.",
+      "deletePaymentTitle": "Eliminar abono",
+      "deletePaymentDesc": "El abono se quitará del progreso de la deuda. No se puede deshacer."
+    }
+  },
   "accountsPage": {
     "title": "Cuentas",
     "subtitle": "Administra tarjetas de crédito y cuentas bancarias",
@@ -1255,7 +1428,11 @@
       "twoFactorUnavailable": "La verificación en dos pasos todavía no está disponible.",
       "twoFactorAlreadyOn": "La verificación en dos pasos ya está activada.",
       "investmentNotEnoughShares": "No tenías tantas acciones para vender en esa fecha.",
-      "investmentDividendAmount": "Indica el monto recibido."
+      "investmentDividendAmount": "Indica el monto recibido.",
+      "debtNotFound": "Deuda no encontrada.",
+      "debtPaymentNotFound": "Abono no encontrado.",
+      "debtPaymentTooHigh": "El abono supera el saldo pendiente.",
+      "debtBelowPaid": "El monto no puede ser menor que lo ya pagado."
     }
   },
   "quickAdd": {

@@ -77,6 +77,12 @@ const SERVER_MESSAGE_KEYS = {
   'Plan no encontrado': 'errors.server.planNotFound',
   'Plan no permitido': 'errors.server.planNotAllowed',
   'Contribución no encontrada': 'errors.server.contributionNotFound',
+  // Debts
+  'Deuda no encontrada': 'errors.server.debtNotFound',
+  'Abono no encontrado': 'errors.server.debtPaymentNotFound',
+  'El abono supera el saldo pendiente': 'errors.server.debtPaymentTooHigh',
+  'El monto no puede ser menor que lo ya pagado':
+    'errors.server.debtBelowPaid',
   // Investments
   'Selecciona una acción o ETF': 'errors.server.investmentSymbolRequired',
   'Símbolo no encontrado': 'errors.server.investmentSymbolNotFound',
