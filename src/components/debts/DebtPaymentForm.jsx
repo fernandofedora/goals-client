@@ -1,0 +1,170 @@
+import { useEffect, useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import api from '../../api';
+import Button from '../ui/button';
+import Input from '../ui/input';
+import DateInput from '../DateInput';
+import { useCurrency } from '../../context/CurrencyContext';
+import { translateServerError } from '../../utils/serverError';
+import { cn } from '../../lib/utils';
+import { isoToday } from '../../utils/debts';
+import { FormField } from './DebtBits';
+
+const AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
+const empty = () => ({ amount: '', date: isoToday(), note: '' });
+
+/**
+ * Add a payment to `debt`, or edit `editing` when set. The amount is capped by
+ * what is left (plus the payment's own amount when editing).
+ */
+export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit, onSaved }) {
+  const { t } = useTranslation();
+  const { symbol, money } = useCurrency();
+  const uid = useId();
+  const fieldId = (name) => `${uid}-${name}`;
+  const [form, setForm] = useState(empty);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setError('');
+    setForm(
+      editing
+        ? {
+            amount: String(Number(editing.amount)),
+            date: editing.date,
+            note: editing.note || '',
+          }
+        : empty(),
+    );
+  }, [editing, debt.publicId]);
+
+  const max = Math.round((remaining + (editing ? Number(editing.amount) : 0)) * 100) / 100;
+  const dir = debt.direction;
+
+  const onField = (e) => {
+    setError('');
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const amount = String(form.amount).trim();
+    if (!AMOUNT_RE.test(amount) || !(Number(amount) > 0))
+      return setError(t('debts.payment.errors.amount'));
+    if (Number(amount) > max + 0.005)
+      return setError(t('debts.payment.errors.tooHigh', { amount: money(max) }));
+    if (!form.date) return setError(t('debts.payment.errors.date'));
+    const body = {
+      amount: Number(amount),
+      date: form.date,
+      note: form.note.trim() || null,
+    };
+    setSaving(true);
+    try {
+      if (editing) await api.put(`/debts/payments/${editing.id}`, body);
+      else await api.post(`/debts/${debt.publicId}/payments`, body);
+      toast.success(editing ? t('debts.toast.paymentUpdated') : t('debts.toast.paymentAdded'));
+      if (editing) onCancelEdit();
+      else setForm(empty());
+      onSaved();
+    } catch (err) {
+      setError(translateServerError(err, t, 'debts.toast.paymentFailed'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const paidOff = max <= 0;
+
+  return (
+    <section
+      id="debt-payment-form"
+      className="scroll-mt-4 bg-white dark:bg-slate-900 rounded-2xl border border-[var(--border)] shadow-sm"
+    >
+      <div
+        className={cn(
+          'px-5 pt-5 pb-4',
+          !paidOff && 'border-b border-[var(--border)]',
+        )}
+      >
+        <h2 className="text-base font-semibold tracking-tight">
+          {editing ? t('debts.payment.editTitle') : t(`debts.payment.addTitle.${dir}`)}
+        </h2>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          {paidOff
+            ? t(`debts.payment.paidOffHint.${dir}`)
+            : editing
+              ? t('debts.payment.maxEditHint', { amount: money(max) })
+              : t('debts.payment.maxHint', { amount: money(max) })}
+        </p>
+      </div>
+      {!paidOff && (
+        <form onSubmit={submit} noValidate className="px-5 py-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <FormField id={fieldId('amount')} label={t('debts.payment.amount', { symbol })}>
+              <Input
+                id={fieldId('amount')}
+                name="amount"
+                type="number"
+                inputMode="decimal"
+                step="0.01"
+                min="0.01"
+                max={max}
+                value={form.amount}
+                onChange={onField}
+                placeholder="0.00"
+              />
+            </FormField>
+            <FormField id={fieldId('date')} label={t('debts.payment.date')}>
+              <DateInput
+                id={fieldId('date')}
+                name="date"
+                value={form.date}
+                onChange={onField}
+              />
+            </FormField>
+            <FormField id={fieldId('note')} label={t('debts.payment.note')}>
+              <Input
+                id={fieldId('note')}
+                name="note"
+                value={form.note}
+                maxLength={255}
+                onChange={onField}
+                placeholder={t('debts.payment.notePlaceholder')}
+              />
+            </FormField>
+          </div>
+          {error && (
+            <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">
+              {error}
+            </p>
+          )}
+          <div className="flex justify-end gap-2">
+            {editing && (
+              <Button variant="outline" onClick={onCancelEdit}>
+                {t('common.cancel')}
+              </Button>
+            )}
+            {!editing && (
+              <Button
+                variant="outline"
+                onClick={() => setForm((f) => ({ ...f, amount: String(max) }))}
+              >
+                {t(`debts.payment.payAll.${dir}`)}
+              </Button>
+            )}
+            <Button type="submit" disabled={saving}>
+              {saving
+                ? t('debts.payment.saving')
+                : editing
+                  ? t('debts.payment.update')
+                  : t(`debts.payment.add.${dir}`)}
+            </Button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}

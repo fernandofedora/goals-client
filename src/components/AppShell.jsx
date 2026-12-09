@@ -248,6 +248,11 @@ export default function AppShell({ theme, onToggleTheme, children }) {
     label: t('nav.savings'),
     icon: 'piggy',
   };
+  const debts = {
+    to: '/plans/debts',
+    label: t('nav.debts'),
+    icon: 'handCoins',
+  };
   const scheduled = {
     to: '/plans/scheduled-payments',
     label: t('nav.scheduledPayments'),
@@ -282,6 +287,7 @@ export default function AppShell({ theme, onToggleTheme, children }) {
     transactions,
     budget,
     savings,
+    debts,
     accounts,
     scheduled,
     investments,
@@ -289,7 +295,7 @@ export default function AppShell({ theme, onToggleTheme, children }) {
   ].filter(Boolean);
   const tabs = [home, transactions, budget, accounts];
   const moreSections = [
-    [cashflow, savings, scheduled, investments, graphics].filter(Boolean),
+    [cashflow, savings, debts, scheduled, investments, graphics].filter(Boolean),
     [
       settings,
       { to: '/profile', label: t('nav.profile'), icon: 'user' },
