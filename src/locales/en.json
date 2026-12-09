@@ -168,6 +168,23 @@
       "updateFailed": "Failed to update card",
       "deleteFailed": "Failed to delete card"
     },
+    "inUse": {
+      "title": "Can't delete “{{name}}”",
+      "accountsBody": "It has {{items}}. Deleting it would leave them without an account. You can hide it instead: it leaves the Accounts page and its data stays.",
+      "cardsBody": "It has {{items}}. Deleting it would leave them without a card. You can hide it instead: it leaves the Accounts page and its data stays.",
+      "alreadyHidden": "It has {{items}}, so it can't be deleted. It's already hidden from the Accounts page.",
+      "transactions_one": "{{count}} transaction",
+      "transactions_other": "{{count}} transactions",
+      "scheduled_one": "{{count}} scheduled payment",
+      "scheduled_other": "{{count}} scheduled payments",
+      "and": "{{a}} and {{b}}",
+      "hide": "Hide",
+      "hidden": "“{{name}}” is hidden. You can show it again from Accounts.",
+      "hiddenBadge": "Hidden",
+      "ok": "Got it",
+      "hideFailed": "Couldn't hide it. Try again.",
+      "checkFailed": "Couldn't check whether it has transactions. Try again."
+    },
     "rules": {
       "title": "Category rules",
       "subtitle": "They set the category of new and imported transactions for you.",

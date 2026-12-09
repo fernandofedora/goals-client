@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../../api';
+import useLinkedDelete from '../../hooks/useLinkedDelete';
 import Input from '../../components/ui/input';
 import Button from '../../components/ui/button';
-import ConfirmDialog from '../../components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import {
   Field,
@@ -37,7 +37,6 @@ export default function SettingsCards() {
   const [showCardForm, setShowCardForm] = useState(false);
   const [editingCardId, setEditingCardId] = useState(null);
   const [editCardForm, setEditCardForm] = useState(EMPTY_CARD);
-  const [deleteCardId, setDeleteCardId] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -51,6 +50,8 @@ export default function SettingsCards() {
   useEffect(() => {
     load();
   }, [load]);
+
+  const linkedDelete = useLinkedDelete('cards', load);
 
   const addCard = async (e) => {
     e.preventDefault();
@@ -88,31 +89,9 @@ export default function SettingsCards() {
     }
   };
 
-  const confirmDeleteCard = async () => {
-    try {
-      await api.delete(`/cards/${deleteCardId}`);
-      setDeleteCardId(null);
-      toast.success(t('settings.cards.deleted'));
-      load();
-    } catch {
-      toast.error(t('settings.cards.deleteFailed'));
-    }
-  };
-
   return (
     <>
-      <ConfirmDialog
-        open={deleteCardId !== null}
-        onOpenChange={(o) => {
-          if (!o) setDeleteCardId(null);
-        }}
-        title={t('settings.cards.deleteTitle')}
-        description={t('settings.cards.deleteDescription')}
-        confirmText={t('common.delete')}
-        cancelText={t('common.cancel')}
-        onConfirm={confirmDeleteCard}
-        onCancel={() => setDeleteCardId(null)}
-      />
+      {linkedDelete.dialog}
 
       <SectionCard
         title={t('settings.cards.title')}
@@ -286,8 +265,13 @@ export default function SettingsCards() {
                           </svg>
                         </div>
                         <div>
-                          <div className="font-semibold text-base leading-tight">
+                          <div className="flex items-center gap-2 font-semibold text-base leading-tight">
                             {card.name}
+                            {card.isHidden && (
+                            <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-white/20">
+                              {t('settings.inUse.hiddenBadge')}
+                            </span>
+                          )}
                           </div>
                           <div className="text-[13px] text-white/80 tracking-widest">
                             **** **** **** {card.last4}
@@ -306,7 +290,7 @@ export default function SettingsCards() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setDeleteCardId(card.id)}
+                          onClick={() => linkedDelete.request(card)}
                           title={t('settings.cards.deleteCard')}
                           aria-label={t('settings.cards.deleteCard')}
                           className="inline-flex items-center justify-center size-11 sm:size-8 rounded-lg transition-colors cursor-pointer text-white/80 hover:bg-white/20 active:bg-white/30"
