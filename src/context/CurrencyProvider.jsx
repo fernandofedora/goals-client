@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo, useEffect } from 'react';
 import api from '../api';
 import { getPref, setPref } from '../utils/userStorage';
 import { PRIVACY_MASK, setPrivacyFlag } from '../utils/privacy';
+import { groupedAmount } from '../utils/format';
 import {
   CurrencyContext,
   DEFAULT_CODE,
@@ -31,12 +32,10 @@ export function CurrencyProvider({ children }) {
     setPrivacyModeState(next);
   }, [privacyMode]);
 
-  // "$1234.50" with the user's symbol, or the mask while privacy mode is on.
+  // "$1,234.50" with the user's symbol, or the mask while privacy mode is on.
   const money = useCallback(
     (value) =>
-      privacyMode
-        ? PRIVACY_MASK
-        : `${currency.symbol}${(Number(value) || 0).toFixed(2)}`,
+      privacyMode ? PRIVACY_MASK : `${currency.symbol}${groupedAmount(value)}`,
     [privacyMode, currency.symbol],
   );
 
