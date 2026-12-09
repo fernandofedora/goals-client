@@ -11,8 +11,9 @@ const SYMBOLS = new Map(ALL_CURRENCIES.map((c) => [c.code, c.symbol]));
 /** Display symbol for any currency code (falls back to the code itself). */
 const currencySymbol = (code) => SYMBOLS.get(code) || (code ? `${code} ` : '');
 
+// 'en-US' in both languages, like money() in CurrencyProvider: "6,000.00".
 const numberFormat = (min, max) =>
-  new Intl.NumberFormat(intlLocale(), {
+  new Intl.NumberFormat('en-US', {
     minimumFractionDigits: min,
     maximumFractionDigits: max,
   });

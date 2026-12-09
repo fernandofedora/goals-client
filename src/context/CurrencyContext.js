@@ -189,8 +189,8 @@ export const CurrencyContext = createContext(null);
 /**
  * useCurrency() — returns { symbol, code, currency, setCurrency,
  *                           privacyMode, togglePrivacy, money }
- * Example: const { symbol } = useCurrency();
- *          <span>{symbol}{amount.toFixed(2)}</span>
+ * Example: const { money } = useCurrency();
+ *          <span>{money(amount)}</span>  // "$2,450.00"
  */
 export function useCurrency() {
   const ctx = useContext(CurrencyContext);

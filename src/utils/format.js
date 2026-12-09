@@ -1,5 +1,15 @@
 import { isPrivacyOn, PRIVACY_MASK } from './privacy';
 
+// Amounts look the same in both languages and in the emails (goals-server
+// utils/money.js): comma thousands, dot decimals, always two decimals.
+const AMOUNT = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+/** 2450 → "2,450.00" (no symbol). */
+export const groupedAmount = (value) => AMOUNT.format(Number(value) || 0);
+
 /** Puts the minus before the currency symbol: −$12.00, not $-12.00. */
 export const signedMoney = (value, money) =>
   `${value < 0 ? '−' : ''}${money(Math.abs(value))}`;
@@ -21,5 +31,5 @@ export function formatAmount(
   const n = Number(value);
   if (!Number.isFinite(n)) return fallback;
   if (isPrivacyOn()) return PRIVACY_MASK;
-  return `${currencySymbol}${n.toFixed(2)}`;
+  return `${currencySymbol}${groupedAmount(n)}`;
 }

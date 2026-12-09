@@ -549,45 +549,41 @@ export default function Dashboard() {
         key={acc.id}
         className="px-5 py-4 hover:bg-gray-50/60 dark:hover:bg-slate-800/30 transition-colors"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-sm"
-              style={{ background: acc.color || '#059669' }}
-            >
-              {acc.name.charAt(0).toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
-                {acc.name}
-              </p>
-              <p className="text-[11px] text-gray-400">
-                {t('dashboard.bankOpens', {
-                  amount: money(acc.initialBalance),
-                })}
-                &ensp;·&ensp;
-                {t('dashboard.bankIncome', {
-                  amount: money(acc.income),
-                })}
-                &ensp;·&ensp;
-                {t('dashboard.bankExpenses', {
-                  amount: money(acc.expense),
-                })}
-              </p>
-            </div>
+        {/* Grid so that on phones the detail line can also use the width
+            under the balance: long amounts don't fit in the name column. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3">
+          <div
+            className="row-span-2 w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-sm"
+            style={{ background: acc.color || '#059669' }}
+          >
+            {acc.name.charAt(0).toUpperCase()}
           </div>
-          <div className="flex-shrink-0 text-right">
-            <span
-              className={`text-base font-bold tabular-nums ${
-                isNeg
-                  ? 'text-rose-500 dark:text-rose-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
-              }`}
-            >
-              {isNeg ? '−' : '+'}
-              {money(Math.abs(acc.current))}
-            </span>
-          </div>
+          <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
+            {acc.name}
+          </p>
+          <span
+            className={`pl-1 text-right text-base font-bold tabular-nums ${
+              isNeg
+                ? 'text-rose-500 dark:text-rose-400'
+                : 'text-emerald-600 dark:text-emerald-400'
+            }`}
+          >
+            {isNeg ? '−' : '+'}
+            {money(Math.abs(acc.current))}
+          </span>
+          <p className="col-span-2 sm:col-span-1 text-[11px] text-gray-400">
+            {t('dashboard.bankOpens', {
+              amount: money(acc.initialBalance),
+            })}
+            &ensp;·&ensp;
+            {t('dashboard.bankIncome', {
+              amount: money(acc.income),
+            })}
+            &ensp;·&ensp;
+            {t('dashboard.bankExpenses', {
+              amount: money(acc.expense),
+            })}
+          </p>
         </div>
         <div className="mt-2.5 h-1.5 rounded-full bg-gray-100 dark:bg-slate-800 overflow-hidden">
           <div
@@ -647,32 +643,41 @@ export default function Dashboard() {
             color: 'amber',
             isCount: true,
           },
-        ].map(({ label, value, color, isCount }) => (
-          <div
-            key={label}
-            className={cn(
-              'rounded-xl p-4 dark:bg-slate-800 border dark:border-slate-700/60',
-              STAT_TONES[color].box,
-            )}
-          >
-            <p
+        ].map(({ label, value, color, isCount }) => {
+          const text = isCount ? String(value) : money(value);
+          return (
+            <div
+              key={label}
               className={cn(
-                'text-xs font-medium uppercase tracking-widest mb-1',
-                STAT_TONES[color].label,
+                '@container rounded-xl p-4 dark:bg-slate-800 border dark:border-slate-700/60',
+                STAT_TONES[color].box,
               )}
             >
-              {label}
-            </p>
-            <p
-              className={cn(
-                'text-xl sm:text-2xl font-bold dark:text-slate-100 tabular-nums',
-                STAT_TONES[color].value,
-              )}
-            >
-              {isCount ? value : money(value)}
-            </p>
-          </div>
-        ))}
+              <p
+                className={cn(
+                  'text-xs font-medium uppercase tracking-widest mb-1',
+                  STAT_TONES[color].label,
+                )}
+              >
+                {label}
+              </p>
+              {/* Shrinks long amounts ("C$1,235,730.19") to the tile width
+                  instead of overflowing; short ones keep the full size. */}
+              <p
+                className={cn(
+                  'leading-7 sm:leading-8 whitespace-nowrap font-bold dark:text-slate-100 tabular-nums [--max:1.25rem] sm:[--max:1.5rem]',
+                  STAT_TONES[color].value,
+                )}
+                style={{
+                  '--len': text.length,
+                  fontSize: 'min(var(--max), 100cqi / (var(--len) * 0.62))',
+                }}
+              >
+                {text}
+              </p>
+            </div>
+          );
+        })}
         {summary.transfers?.transactions > 0 && (
           <p className="col-span-full text-xs text-gray-600 dark:text-gray-300">
             {t('dashboard.transfersNote', {

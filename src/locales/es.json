@@ -168,6 +168,23 @@
       "updateFailed": "No se pudo actualizar la tarjeta",
       "deleteFailed": "No se pudo eliminar la tarjeta"
     },
+    "inUse": {
+      "title": "No se puede eliminar «{{name}}»",
+      "accountsBody": "Tiene {{items}}. Si la eliminas, quedarían sin cuenta. Puedes ocultarla: deja de aparecer en Cuentas y sus datos se conservan.",
+      "cardsBody": "Tiene {{items}}. Si la eliminas, quedarían sin tarjeta. Puedes ocultarla: deja de aparecer en Cuentas y sus datos se conservan.",
+      "alreadyHidden": "Tiene {{items}}, así que no se puede eliminar. Ya está oculta: no aparece en Cuentas.",
+      "transactions_one": "{{count}} transacción",
+      "transactions_other": "{{count}} transacciones",
+      "scheduled_one": "{{count}} pago programado",
+      "scheduled_other": "{{count}} pagos programados",
+      "and": "{{a}} y {{b}}",
+      "hide": "Ocultar",
+      "hidden": "«{{name}}» está oculta. Puedes volver a mostrarla desde Cuentas.",
+      "hiddenBadge": "Oculta",
+      "ok": "Entendido",
+      "hideFailed": "No se pudo ocultar. Inténtalo de nuevo.",
+      "checkFailed": "No se pudo comprobar si tiene movimientos. Inténtalo de nuevo."
+    },
     "rules": {
       "title": "Reglas de categorías",
       "subtitle": "Asignan la categoría sola a las transacciones nuevas e importadas.",

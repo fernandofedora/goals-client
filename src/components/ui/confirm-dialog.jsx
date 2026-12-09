@@ -12,6 +12,9 @@ function ConfirmDialog({
   cancelText,
   onConfirm,
   onCancel,
+  // 'destructive' for deletes; 'primary' for a safe action. Without
+  // onConfirm only the cancel button shows (an info-only dialog).
+  tone = 'destructive',
 }) {
   const { t } = useTranslation();
   const confirmLabel = confirmText ?? t('common.confirm');
@@ -44,13 +47,20 @@ function ConfirmDialog({
             >
               {cancelLabel}
             </button>
-            <button
-              type="button"
-              className="px-3 py-2 rounded-md bg-[var(--destructive)] text-[var(--destructive-foreground)] hover:opacity-90"
-              onClick={onConfirm}
-            >
-              {confirmLabel}
-            </button>
+            {onConfirm && (
+              <button
+                type="button"
+                className={cn(
+                  'px-3 py-2 rounded-md hover:opacity-90',
+                  tone === 'primary'
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--destructive)] text-[var(--destructive-foreground)]',
+                )}
+                onClick={onConfirm}
+              >
+                {confirmLabel}
+              </button>
+            )}
           </div>
         </Dialog.Content>
       </Dialog.Portal>
