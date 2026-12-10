@@ -4,13 +4,15 @@ import { toast } from 'sonner';
 import api from '../../api';
 import Button from '../ui/button';
 import Input from '../ui/input';
+import Select from '../ui/select';
 import SheetDialog from '../ui/sheet-dialog';
 import DateInput from '../DateInput';
 import useDiscardGuard from '../../hooks/useDiscardGuard';
 import { useCurrency } from '../../context/CurrencyContext';
 import { translateServerError } from '../../utils/serverError';
 import { cn } from '../../lib/utils';
-import { DIRECTIONS, isoToday } from '../../utils/debts';
+import { DIRECTIONS, isoToday, paymentTypeOf } from '../../utils/debts';
+import { categoryOptions } from '../../utils/categories';
 import { FormField } from './DebtBits';
 
 const AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
@@ -27,6 +29,9 @@ const toForm = (debt, direction) =>
         startDate: debt.startDate,
         dueDate: debt.dueDate || '',
         note: debt.note || '',
+        linkedCategoryId: debt.linkedCategoryId
+          ? String(debt.linkedCategoryId)
+          : '',
       }
     : {
         direction,
@@ -37,6 +42,7 @@ const toForm = (debt, direction) =>
         startDate: isoToday(),
         dueDate: '',
         note: '',
+        linkedCategoryId: '',
       };
 
 /** Create or edit a debt. `debt` null means a new one in `direction`. */
@@ -49,6 +55,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
   const [form, setForm] = useState(initial);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     if (open) {
@@ -56,6 +63,27 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
       setError('');
     }
   }, [open, initial]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    let alive = true;
+    api
+      .get('/categories')
+      .then((res) => alive && setCategories(res.data || []))
+      .catch(() => alive && setCategories([]));
+    return () => {
+      alive = false;
+    };
+  }, [open]);
+
+  // Expenses pay off what I owe; income pays off what I am owed.
+  const categoryChoices = useMemo(
+    () =>
+      categoryOptions(
+        categories.filter((c) => c.type === paymentTypeOf(form.direction)),
+      ),
+    [categories, form.direction],
+  );
 
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const { requestClose, discardDialog } = useDiscardGuard({ dirty, onClose });
@@ -94,6 +122,9 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
       startDate: form.startDate,
       dueDate: form.dueDate || null,
       note: form.note.trim() || null,
+      linkedCategoryId: form.linkedCategoryId
+        ? Number(form.linkedCategoryId)
+        : null,
     };
     setSaving(true);
     try {
@@ -129,7 +160,13 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
                   key={d}
                   type="button"
                   aria-pressed={dir === d}
-                  onClick={() => set({ direction: d })}
+                  onClick={() =>
+                    set(
+                      d === dir
+                        ? { direction: d }
+                        : { direction: d, linkedCategoryId: '' },
+                    )
+                  }
                   className={cn(
                     'min-h-11 rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer text-left',
                     dir === d
@@ -223,6 +260,25 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
               />
             </FormField>
           </div>
+          <FormField
+            id={fieldId('category')}
+            label={t('debts.form.linkedCategory')}
+            hint={t(`debts.form.linkedCategoryHint.${dir}`)}
+          >
+            <Select
+              id={fieldId('category')}
+              name="linkedCategoryId"
+              value={form.linkedCategoryId}
+              onChange={onField}
+            >
+              <option value="">{t('debts.form.noCategory')}</option>
+              {categoryChoices.map((o) => (
+                <option key={o.id} value={String(o.id)}>
+                  {o.label}
+                </option>
+              ))}
+            </Select>
+          </FormField>
           <FormField id={fieldId('note')} label={t('debts.form.note')}>
             <Input
               id={fieldId('note')}
