@@ -14,3 +14,7 @@ export const formatDay = (iso) =>
     month: 'short',
     year: 'numeric',
   });
+
+/** The transaction type that pays a debt off: expenses for i_owe, income otherwise. */
+export const paymentTypeOf = (direction) =>
+  direction === 'i_owe' ? 'expense' : 'income';

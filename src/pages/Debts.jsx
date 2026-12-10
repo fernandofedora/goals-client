@@ -289,6 +289,7 @@ export default function Debts() {
             <DebtHistory
               key={currentId}
               payments={currentSummary?.payments || []}
+              autoTransactions={currentSummary?.autoTransactions || []}
               editingId={editingPayment?.id}
               onEdit={(p) => {
                 setEditingPayment(p);

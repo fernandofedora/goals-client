@@ -83,6 +83,10 @@ const SERVER_MESSAGE_KEYS = {
   'El abono supera el saldo pendiente': 'errors.server.debtPaymentTooHigh',
   'El monto no puede ser menor que lo ya pagado':
     'errors.server.debtBelowPaid',
+  'El tipo de la categoría no coincide con la deuda':
+    'errors.server.debtCategoryType',
+  'Esa categoría ya está vinculada a otra deuda activa':
+    'errors.server.debtCategoryTaken',
   // Investments
   'Selecciona una acción o ETF': 'errors.server.investmentSymbolRequired',
   'Símbolo no encontrado': 'errors.server.investmentSymbolNotFound',
