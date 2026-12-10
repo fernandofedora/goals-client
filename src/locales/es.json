@@ -910,6 +910,12 @@
         "initialPaidTooHigh": "Lo ya pagado no puede superar el monto de la deuda.",
         "startDate": "Elige la fecha de inicio.",
         "dueBeforeStart": "La fecha límite no puede ser anterior a la de inicio."
+      },
+      "linkedCategory": "Categoría vinculada (opcional)",
+      "noCategory": "Sin categoría",
+      "linkedCategoryHint": {
+        "owed_to_me": "Cada ingreso en esta categoría (o sus subcategorías) desde la fecha de inicio cuenta como un pago recibido.",
+        "i_owe": "Cada gasto en esta categoría (o sus subcategorías) desde la fecha de inicio cuenta como un pago."
       }
     },
     "toast": {
@@ -950,7 +956,10 @@
         "owed_to_me": "Te pagaron todo",
         "i_owe": "Deuda saldada"
       },
-      "remaining": "{{amount}} pendiente"
+      "remaining": "{{amount}} pendiente",
+      "linkedCategory": "Categoría vinculada: {{name}}",
+      "overpaid": "Excedente: {{amount}}",
+      "breakdown": "Manual: {{manual}} · Automático: {{auto}}"
     },
     "actions": {
       "edit": "Editar deuda",
@@ -988,6 +997,10 @@
         "amount": "Escribe un monto mayor que 0, con hasta 2 decimales.",
         "tooHigh": "El abono no puede superar el saldo pendiente ({{amount}}).",
         "date": "Elige la fecha del abono."
+      },
+      "linkedNotice": {
+        "owed_to_me": "Los ingresos en «{{name}}» ya cuentan como pagos recibidos. No los registres también aquí.",
+        "i_owe": "Los gastos en «{{name}}» ya cuentan como pagos. No los registres también aquí."
       }
     },
     "history": {
@@ -999,13 +1012,17 @@
       "empty": "Aún no hay abonos.",
       "emptyHint": "Registra el primero con el formulario de arriba.",
       "colDate": "Fecha",
-      "colNote": "Nota",
+      "colNote": "Detalle",
       "colAmount": "Monto",
       "page": "Página {{page}} de {{total}}",
       "prev": "← Anterior",
       "next": "Siguiente →",
       "edit": "Editar abono",
-      "delete": "Eliminar abono"
+      "delete": "Eliminar abono",
+      "manual": "Manual",
+      "auto": "Automático",
+      "colType": "Tipo",
+      "autoHint": "Viene de una transacción; se edita desde Transacciones."
     },
     "confirm": {
       "deleteDebtTitle": "Eliminar deuda",
@@ -1432,7 +1449,9 @@
       "debtNotFound": "Deuda no encontrada.",
       "debtPaymentNotFound": "Abono no encontrado.",
       "debtPaymentTooHigh": "El abono supera el saldo pendiente.",
-      "debtBelowPaid": "El monto no puede ser menor que lo ya pagado."
+      "debtBelowPaid": "El monto no puede ser menor que lo ya pagado.",
+      "debtCategoryType": "El tipo de la categoría no coincide con la deuda.",
+      "debtCategoryTaken": "Esa categoría ya está vinculada a otra deuda activa."
     }
   },
   "quickAdd": {

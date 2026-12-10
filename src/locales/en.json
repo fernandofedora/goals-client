@@ -910,6 +910,12 @@
         "initialPaidTooHigh": "The amount already paid can't exceed the debt.",
         "startDate": "Pick the start date.",
         "dueBeforeStart": "The due date can't be before the start date."
+      },
+      "linkedCategory": "Linked category (optional)",
+      "noCategory": "No category",
+      "linkedCategoryHint": {
+        "owed_to_me": "Every income in this category (or its subcategories) from the start date counts as a payment received.",
+        "i_owe": "Every expense in this category (or its subcategories) from the start date counts as a payment."
       }
     },
     "toast": {
@@ -950,7 +956,10 @@
         "owed_to_me": "Fully paid back",
         "i_owe": "Debt paid off"
       },
-      "remaining": "{{amount}} outstanding"
+      "remaining": "{{amount}} outstanding",
+      "linkedCategory": "Linked category: {{name}}",
+      "overpaid": "Overpaid: {{amount}}",
+      "breakdown": "Manual: {{manual}} · Automatic: {{auto}}"
     },
     "actions": {
       "edit": "Edit debt",
@@ -988,6 +997,10 @@
         "amount": "Enter an amount above 0, with up to 2 decimals.",
         "tooHigh": "The payment can't exceed what's outstanding ({{amount}}).",
         "date": "Pick the payment date."
+      },
+      "linkedNotice": {
+        "owed_to_me": "Income in “{{name}}” already counts as payments received. Don’t record it here too.",
+        "i_owe": "Expenses in “{{name}}” already count as payments. Don’t record them here too."
       }
     },
     "history": {
@@ -999,13 +1012,17 @@
       "empty": "No payments yet.",
       "emptyHint": "Record the first one with the form above.",
       "colDate": "Date",
-      "colNote": "Note",
+      "colNote": "Details",
       "colAmount": "Amount",
       "page": "Page {{page}} of {{total}}",
       "prev": "← Previous",
       "next": "Next →",
       "edit": "Edit payment",
-      "delete": "Delete payment"
+      "delete": "Delete payment",
+      "manual": "Manual",
+      "auto": "Automatic",
+      "colType": "Type",
+      "autoHint": "Comes from a transaction; edit it in Transactions."
     },
     "confirm": {
       "deleteDebtTitle": "Delete debt",
@@ -1432,7 +1449,9 @@
       "debtNotFound": "Debt not found.",
       "debtPaymentNotFound": "Payment not found.",
       "debtPaymentTooHigh": "The payment exceeds the outstanding balance.",
-      "debtBelowPaid": "The amount can't be lower than what's already been paid."
+      "debtBelowPaid": "The amount can't be lower than what's already been paid.",
+      "debtCategoryType": "The category type doesn't match the debt.",
+      "debtCategoryTaken": "That category is already linked to another active debt."
     }
   },
   "quickAdd": {

@@ -102,6 +102,13 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
       </div>
       {!paidOff && (
         <form onSubmit={submit} noValidate className="px-5 py-5 space-y-4">
+          {debt.linkedCategory && !editing && (
+            <p className="text-xs rounded-lg px-3 py-2 bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
+              {t(`debts.payment.linkedNotice.${dir}`, {
+                name: debt.linkedCategory.name,
+              })}
+            </p>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <FormField id={fieldId('amount')} label={t('debts.payment.amount', { symbol })}>
               <Input

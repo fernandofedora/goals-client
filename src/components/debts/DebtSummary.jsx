@@ -19,7 +19,10 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
   const pct = Math.round(progress.progressPercent);
   const dir = debt.direction;
   const payments = summary?.payments || [];
-  const lastPayment = payments[0];
+  const autos = summary?.autoTransactions || [];
+  // Both lists come newest first; the latest of their heads is the last payment.
+  const lastDate = [payments[0]?.date, autos[0]?.date].filter(Boolean).sort().pop();
+  const linked = debt.linkedCategory;
 
   const stats = [
     {
@@ -30,10 +33,13 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
       label: t('debts.summary.remainingLabel'),
       value: money(progress.remaining),
     },
-    { label: t('debts.summary.payments'), value: payments.length },
+    {
+      label: t('debts.summary.payments'),
+      value: payments.length + autos.length,
+    },
     {
       label: t('debts.summary.lastPayment'),
-      value: lastPayment ? formatDay(lastPayment.date) : '—',
+      value: lastDate ? formatDay(lastDate) : '—',
     },
   ];
 
@@ -48,6 +54,11 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
             {debt.counterpartyName && (
               <p className="text-sm text-[var(--muted-foreground)] mt-0.5">
                 {t(`debts.summary.with.${dir}`, { name: debt.counterpartyName })}
+              </p>
+            )}
+            {linked && (
+              <p className="mt-1.5 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 font-medium">
+                {t('debts.summary.linkedCategory', { name: linked.name })}
               </p>
             )}
           </div>
@@ -115,6 +126,8 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
                 {progress.paidOff ? (
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     {t(`debts.summary.paidOff.${dir}`)}
+                    {progress.overpaid > 0 &&
+                      ` · ${t('debts.summary.overpaid', { amount: money(progress.overpaid) })}`}
                   </span>
                 ) : (
                   <span className="text-gray-500 dark:text-gray-400">
@@ -123,6 +136,15 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
                 )}
               </p>
             </div>
+
+            {linked && (
+              <p className="-mt-2 text-xs text-gray-500 dark:text-gray-400 tabular-nums">
+                {t('debts.summary.breakdown', {
+                  manual: money(progress.totalManual ?? 0),
+                  auto: money(progress.totalAuto ?? 0),
+                })}
+              </p>
+            )}
 
             <dl className="grid grid-cols-2 gap-3">
               {stats.map((s) => (
