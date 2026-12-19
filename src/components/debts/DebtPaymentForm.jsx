@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import api from '../../api';
@@ -7,6 +7,7 @@ import Input from '../ui/input';
 import DateInput from '../DateInput';
 import { useCurrency } from '../../context/CurrencyContext';
 import { translateServerError } from '../../utils/serverError';
+import { newRequestKey, outcomeUnknown, SAVE_TIMEOUT_MS } from '../../utils/requestKey';
 import { cn } from '../../lib/utils';
 import { isoToday } from '../../utils/debts';
 import { FormField } from './DebtBits';
@@ -26,9 +27,12 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
   const [form, setForm] = useState(empty);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  // Reused by every retry of the same new payment; renewed once it is saved.
+  const createKey = useRef(null);
 
   useEffect(() => {
     setError('');
+    createKey.current = newRequestKey();
     setForm(
       editing
         ? {
@@ -63,14 +67,27 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
     };
     setSaving(true);
     try {
-      if (editing) await api.put(`/debts/payments/${editing.id}`, body);
-      else await api.post(`/debts/${debt.publicId}/payments`, body);
+      const config = { timeout: SAVE_TIMEOUT_MS };
+      if (editing) await api.put(`/debts/payments/${editing.id}`, body, config);
+      else
+        await api.post(
+          `/debts/${debt.publicId}/payments`,
+          { ...body, requestId: createKey.current },
+          config,
+        );
       toast.success(editing ? t('debts.toast.paymentUpdated') : t('debts.toast.paymentAdded'));
       if (editing) onCancelEdit();
-      else setForm(empty());
+      else {
+        setForm(empty());
+        createKey.current = newRequestKey();
+      }
       onSaved();
     } catch (err) {
-      setError(translateServerError(err, t, 'debts.toast.paymentFailed'));
+      setError(
+        outcomeUnknown(err)
+          ? t('debts.toast.unconfirmed')
+          : translateServerError(err, t, 'debts.toast.paymentFailed'),
+      );
     } finally {
       setSaving(false);
     }
