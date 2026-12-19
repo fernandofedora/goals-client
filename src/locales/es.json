@@ -876,7 +876,8 @@
       "ahead": "Adelantada",
       "behind": "Atrasada",
       "completed": "Saldada",
-      "archived": "Archivada"
+      "archived": "Archivada",
+      "unconfirmed": "Por confirmar"
     },
     "form": {
       "newTitle": "Nueva deuda",
@@ -1037,6 +1038,95 @@
       "deleteDebtDesc": "Se eliminarán la deuda y todos sus abonos. No se puede deshacer.",
       "deletePaymentTitle": "Eliminar abono",
       "deletePaymentDesc": "El abono se quitará del progreso de la deuda. No se puede deshacer."
+    },
+    "share": {
+      "form": {
+        "amountLocked": "La otra persona ya la aceptó: el monto no se puede cambiar.",
+        "amountRestarts": "Si cambias el monto, la otra persona tiene 15 días nuevos para responder."
+      },
+      "sharedBy": "Compartida por {{name}}",
+      "from": "De {{name}}",
+      "chip": {
+        "pending": "Enviada a {{name}} · por confirmar",
+        "accepted": "Compartida con {{name}}",
+        "declined": "Rechazada por {{name}}",
+        "expired": "{{name}} no respondió",
+        "cancelled": "Envío cancelado",
+        "revoked": "Ya no se comparte"
+      },
+      "expiresIn_one": "vence en {{count}} día",
+      "expiresIn_other": "vence en {{count}} días",
+      "history": {
+        "theirs": "Registrado por la otra persona"
+      },
+      "debtor": {
+        "pendingTitle": "{{name}} te envió esta deuda",
+        "pendingBody": "Por confirmar · {{expiresIn}}. Acéptala si la reconoces; si no, recházala.",
+        "accept": "Aceptar",
+        "decline": "Rechazar",
+        "acceptedBody": "Tú registras los abonos; {{name}} ve el monto y la fecha de cada uno, no tus notas.",
+        "payAccepts": "Registrar un abono también acepta esta deuda."
+      },
+      "owner": {
+        "pendingTitle": "Enviada a {{name}}",
+        "pendingBody": "Esperando respuesta · {{expiresIn}}. Sin respuesta no se acepta.",
+        "cancel": "Cancelar envío",
+        "acceptedTitle": "{{name}} aceptó la deuda",
+        "acceptedBody": "Ahora {{name}} registra los abonos. Tú ves el monto y la fecha de cada uno.",
+        "revoke": "Dejar de compartir",
+        "declinedTitle": "{{name}} rechazó la deuda",
+        "declinedBody": "No se puede volver a enviar a la misma persona.",
+        "sendOther": "Enviar a otra persona",
+        "expiredTitle": "{{name}} no respondió a tiempo",
+        "expiredBody": "La solicitud expiró tras 15 días sin respuesta.",
+        "resend": "Reenviar",
+        "send": "Enviar a quien te debe",
+        "noneBody": "¿La persona que te debe usa Goals? Envíale esta deuda para que registre sus propios abonos.",
+        "cancelledBody": "Cancelaste el envío. Puedes volver a enviarla.",
+        "revokedBody": "Dejaste de compartirla. Los abonos registrados se conservan."
+      },
+      "dialog": {
+        "title": "Enviar esta deuda",
+        "description": "Pídele su código a quien te debe. Lo encuentra en su perfil de Goals.",
+        "codeLabel": "Su código",
+        "codeHint": "8 letras y números, como ABCD-2345.",
+        "codeRequired": "Escribe su código.",
+        "find": "Buscar",
+        "looking": "Buscando…",
+        "lookupFailed": "No se pudo comprobar ese código. Inténtalo de nuevo.",
+        "confirm": "¿Enviar «{{debt}}» a {{name}}?",
+        "point15Days": "Tiene 15 días para aceptarla o rechazarla. Si no responde, expira.",
+        "pointSees": "Ve el nombre, el monto, la fecha límite y el progreso, pero no tu nota.",
+        "pointPayments": "Cuando la acepte, registrará los abonos y ya no podrás cambiar el monto.",
+        "back": "Atrás",
+        "send": "Enviar a {{name}}",
+        "sending": "Enviando…"
+      },
+      "decline": {
+        "title": "¿Rechazar esta deuda?",
+        "description": "Le avisaremos a {{name}} que no la reconoces, y desaparece de tus deudas.",
+        "block": "Bloquear a {{name}}",
+        "blockHint": "No podrá enviarte deudas. Puedes desbloquear a esta persona desde tu perfil.",
+        "confirm": "Rechazar"
+      },
+      "confirm": {
+        "cancelTitle": "¿Cancelar el envío?",
+        "cancelDesc": "{{name}} dejará de ver esta deuda. Puedes volver a enviarla después.",
+        "revokeTitle": "¿Dejar de compartir?",
+        "revokeDesc": "{{name}} dejará de ver esta deuda y no podrá registrar abonos. Los abonos registrados se conservan."
+      },
+      "toast": {
+        "sent": "Enviada a {{name}}",
+        "sendFailed": "No se pudo enviar la deuda",
+        "accepted": "Deuda aceptada",
+        "declined": "Deuda rechazada",
+        "declinedBlocked": "Deuda rechazada; bloqueaste a {{name}}",
+        "respondFailed": "No se pudo guardar tu respuesta",
+        "cancelled": "Envío cancelado",
+        "revoked": "Dejaste de compartirla",
+        "unshareFailed": "No se pudo cambiar cómo se comparte",
+        "gone": "Esa deuda ya no está disponible"
+      }
     }
   },
   "accountsPage": {
@@ -1278,6 +1368,25 @@
       "disableHint": "Ingresa tu contraseña y un código de la app (o un código de recuperación).",
       "disabled": "Verificación en dos pasos desactivada",
       "failed": "No se pudo completar el paso"
+    },
+    "sharing": {
+      "title": "Compartir",
+      "subtitle": "Recibe deudas de otras personas",
+      "yourCode": "Tu código",
+      "codeHint": "Dáselo a quien quiera enviarte una deuda. Con el código solo ve tu nombre y la inicial de tu apellido.",
+      "copy": "Copiar",
+      "copied": "Código copiado",
+      "copyFailed": "No se pudo copiar el código",
+      "regenerate": "Nuevo código",
+      "regenerateTitle": "¿Crear un código nuevo?",
+      "regenerateDesc": "Tu código actual deja de funcionar. Las deudas que ya te enviaron no cambian.",
+      "regenerated": "Ya tienes un código nuevo",
+      "regenerateFailed": "No se pudo crear un código nuevo",
+      "blocked": "Personas bloqueadas",
+      "noBlocked": "No has bloqueado a nadie.",
+      "unblock": "Desbloquear",
+      "unblocked": "Desbloqueaste a {{name}}",
+      "unblockFailed": "No se pudo desbloquear"
     }
   },
   "admin": {
@@ -1460,7 +1569,20 @@
       "debtPaymentTooHigh": "El abono supera el saldo pendiente.",
       "debtBelowPaid": "El monto no puede ser menor que lo ya pagado.",
       "debtCategoryType": "El tipo de la categoría no coincide con la deuda.",
-      "debtCategoryTaken": "Esa categoría ya está vinculada a otra deuda activa."
+      "debtCategoryTaken": "Esa categoría ya está vinculada a otra deuda activa.",
+      "shareOwedOnly": "Solo puedes enviar deudas que te deben.",
+      "shareActiveOnly": "Solo puedes enviar deudas activas.",
+      "shareLinked": "Una deuda compartida no puede tener una categoría vinculada. Desvincúlala primero.",
+      "shareCodeNotFound": "Nadie tiene ese código. Revísalo e inténtalo de nuevo.",
+      "shareSelf": "Ese es tu propio código.",
+      "shareRefused": "No se puede enviar la deuda a esa persona.",
+      "shareAlready": "Esta deuda ya está compartida.",
+      "shareDeclined": "Esa persona ya rechazó esta deuda.",
+      "shareNotShared": "Esta deuda no está compartida.",
+      "shareGone": "Esta deuda ya no está disponible.",
+      "shareOwnerReadOnly": "Una vez aceptada, los abonos los registra quien debe.",
+      "shareLocked": "No se puede cambiar el monto ni el tipo de una deuda aceptada.",
+      "shareDirection": "Una deuda compartida tiene que ser de las que te deben."
     }
   },
   "quickAdd": {
@@ -1837,5 +1959,26 @@
   "pwa": {
     "updateAvailable": "Hay una versión nueva de Goals",
     "reload": "Recargar"
+  },
+  "notifications": {
+    "label": "Notificaciones",
+    "labelUnread_one": "Notificaciones, {{count}} sin leer",
+    "labelUnread_other": "Notificaciones, {{count}} sin leer",
+    "title": "Notificaciones",
+    "readAll": "Marcar todas como leídas",
+    "empty": "No hay nada nuevo.",
+    "unread": "Sin leer",
+    "types": {
+      "generic": "Tienes una notificación nueva",
+      "debt_received": "{{name}} te envió una deuda de {{amount}} para confirmar: {{debt}}",
+      "debt_accepted": "{{name}} aceptó {{debt}}",
+      "debt_declined": "{{name}} rechazó {{debt}}",
+      "debt_expired": "{{name}} no respondió a tiempo a {{debt}}",
+      "debt_cancelled": "{{name}} canceló {{debt}}",
+      "debt_revoked": "{{name}} dejó de compartir {{debt}}",
+      "debt_amount_changed": "{{name}} cambió {{debt}} a {{amount}}. Tienes 15 días para responder.",
+      "debt_expiring_one": "{{debt}} de {{name}} vence en {{count}} día",
+      "debt_expiring_other": "{{debt}} de {{name}} vence en {{count}} días"
+    }
   }
 }

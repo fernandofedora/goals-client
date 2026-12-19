@@ -15,6 +15,7 @@ import { getPref, setPref } from '../utils/userStorage';
 import LanguageSelector from './LanguageSelector';
 import NavIcon from './NavIcon';
 import QuickAddTransaction from './QuickAddTransaction';
+import NotificationBell from './NotificationBell';
 import useInvestmentsAccess from '../hooks/useInvestmentsAccess';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -518,6 +519,7 @@ export default function AppShell({ theme, onToggleTheme, children }) {
               <NavIcon name="plus" size={16} />
               {t('nav.newTransaction')}
             </button>
+            <NotificationBell />
             {privacyButton}
             <div className="hidden lg:block">
               <LanguageSelector />

@@ -10,9 +10,13 @@ import DebtFormDialog from '../components/debts/DebtFormDialog';
 import DebtSummary from '../components/debts/DebtSummary';
 import DebtPaymentForm from '../components/debts/DebtPaymentForm';
 import DebtHistory from '../components/debts/DebtHistory';
+import DebtShareBar from '../components/debts/DebtShareBar';
+import ShareDebtDialog from '../components/debts/ShareDebtDialog';
+import DeclineDebtDialog from '../components/debts/DeclineDebtDialog';
 import { DebtStatusBadge, ProgressBar } from '../components/debts/DebtBits';
 import { DIRECTIONS } from '../utils/debts';
 import { useCurrency } from '../context/CurrencyContext';
+import { useDebtMoneyFor } from '../hooks/useDebtMoney';
 import { getPref, setPref } from '../utils/userStorage';
 import { translateServerError } from '../utils/serverError';
 import { cn } from '../lib/utils';
@@ -24,9 +28,22 @@ const SELECTED_PREF = 'debts.selectedId';
 const byStatus = (a, b) =>
   (a.status === 'archived') - (b.status === 'archived');
 
+// Debts others shared with me come from their own endpoints.
+const summaryUrl = (debt) =>
+  debt.shared ? `/debts/shared/${debt.publicId}/summary` : `/debts/${debt.publicId}/summary`;
+
+/** List subtitle: who it is with, or where the share stands. */
+function listSubtitle(d, t) {
+  if (d.shared) return t('debts.share.from', { name: d.fromName });
+  if (d.sharedWith && d.shareStatus !== 'none')
+    return t(`debts.share.chip.${d.shareStatus}`, { name: d.sharedWith.name });
+  return d.counterpartyName;
+}
+
 export default function Debts() {
   const { t } = useTranslation();
-  const { money } = useCurrency();
+  const { money, code: myCurrency } = useCurrency();
+  const debtMoney = useDebtMoneyFor();
 
   const [tab, setTab] = useState(() =>
     DIRECTIONS.includes(getPref(TAB_PREF)) ? getPref(TAB_PREF) : DIRECTIONS[0],
@@ -41,36 +58,59 @@ export default function Debts() {
   const [editingPayment, setEditingPayment] = useState(null);
   const [confirmDebt, setConfirmDebt] = useState(false);
   const [confirmPayment, setConfirmPayment] = useState(null);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [confirmUnshare, setConfirmUnshare] = useState(false);
+  const [declineOpen, setDeclineOpen] = useState(false);
+  const [shareBusy, setShareBusy] = useState(false);
   // ?debt=<publicId> opens that debt (links from the Dashboard).
   const [searchParams, setSearchParams] = useSearchParams();
   const linkedId = searchParams.get('debt');
 
+  // My debts plus the ones shared with me; resolves to the list, or null.
   const load = useCallback(async () => {
     try {
-      const res = await api.get('/debts');
-      setDebts(res.data || []);
+      const [own, shared] = await Promise.all([
+        api.get('/debts'),
+        // Sharing is optional: my own debts still load if this fails.
+        api.get('/debts/shared').catch(() => ({ data: [] })),
+      ]);
+      const list = [...(own.data || []), ...(shared.data || [])];
+      setDebts(list);
       setLoadError(false);
+      return list;
     } catch {
       setLoadError(true);
+      return null;
     } finally {
       setLoaded(true);
     }
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!linkedId) load();
+  }, [load]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A link (Dashboard, notification) may point to a debt shared a moment ago,
+  // so reload before selecting it.
   useEffect(() => {
-    if (!loaded || !linkedId) return;
-    const linked = debts.find((d) => d.publicId === linkedId);
-    if (linked) {
-      setTab(linked.direction);
-      setPref(TAB_PREF, linked.direction);
-      setSelectedId(linked.publicId);
-    }
-    setSearchParams({}, { replace: true });
-  }, [loaded, linkedId, debts, setSearchParams]);
+    if (!linkedId) return undefined;
+    let alive = true;
+    load().then((list) => {
+      if (!alive) return;
+      const linked = list?.find((d) => d.publicId === linkedId);
+      if (linked) {
+        setTab(linked.direction);
+        setPref(TAB_PREF, linked.direction);
+        setSelectedId(linked.publicId);
+      } else if (list) {
+        toast.info(t('debts.share.toast.gone'));
+      }
+      setSearchParams({}, { replace: true });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [linkedId, load, setSearchParams, t]);
 
   const inTab = useMemo(
     () => debts.filter((d) => d.direction === tab).sort(byStatus),
@@ -79,10 +119,15 @@ export default function Debts() {
 
   const totals = useMemo(() => {
     const sum = Object.fromEntries(DIRECTIONS.map((d) => [d, 0]));
-    for (const d of debts)
-      if (d.status === 'active') sum[d.direction] += d.progress.remaining;
+    for (const d of debts) {
+      if (d.status !== 'active') continue;
+      // A shared debt counts once accepted, and only in my own currency.
+      if (d.shared && (d.shareStatus !== 'accepted' || (d.currency && d.currency !== myCurrency)))
+        continue;
+      sum[d.direction] += d.progress.remaining;
+    }
     return sum;
-  }, [debts]);
+  }, [debts, myCurrency]);
 
   const current = inTab.find((d) => d.publicId === selectedId) || inTab[0] || null;
   const currentId = current?.publicId ?? null;
@@ -99,13 +144,13 @@ export default function Debts() {
     }
     let alive = true;
     api
-      .get(`/debts/${currentId}/summary`)
+      .get(summaryUrl(current))
       .then((res) => alive && setSummary({ ...res.data, publicId: currentId }))
       .catch(() => alive && setSummary(null));
     return () => {
       alive = false;
     };
-  }, [currentId, summaryKey]);
+  }, [currentId, summaryKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only trust a summary that belongs to the debt on screen.
   const currentSummary = summary?.publicId === currentId ? summary : null;
@@ -172,6 +217,66 @@ export default function Debts() {
   };
 
   const openNew = () => setDialog({ open: true, debt: null });
+
+  const replaceDebt = (updated) =>
+    setDebts((list) => list.map((d) => (d.publicId === updated.publicId ? updated : d)));
+
+  const accept = async () => {
+    setShareBusy(true);
+    try {
+      const res = await api.post(`/debts/shared/${current.publicId}/accept`);
+      replaceDebt(res.data);
+      toast.success(t('debts.share.toast.accepted'));
+    } catch (err) {
+      toast.error(translateServerError(err, t, 'debts.share.toast.respondFailed'));
+      load();
+    } finally {
+      setShareBusy(false);
+    }
+  };
+
+  const decline = async (block) => {
+    setShareBusy(true);
+    try {
+      await api.post(`/debts/shared/${current.publicId}/decline`, { block });
+      setDebts((list) => list.filter((d) => d.publicId !== current.publicId));
+      setSelectedId(null);
+      setDeclineOpen(false);
+      toast.success(
+        block
+          ? t('debts.share.toast.declinedBlocked', { name: current.fromName })
+          : t('debts.share.toast.declined'),
+      );
+    } catch (err) {
+      toast.error(translateServerError(err, t, 'debts.share.toast.respondFailed'));
+      setDeclineOpen(false);
+      load();
+    } finally {
+      setShareBusy(false);
+    }
+  };
+
+  const unshare = async () => {
+    setConfirmUnshare(false);
+    setShareBusy(true);
+    const wasPending = current.shareStatus === 'pending';
+    try {
+      const res = await api.delete(`/debts/${current.publicId}/share`);
+      replaceDebt(res.data);
+      setSummaryKey((k) => k + 1);
+      toast.success(wasPending ? t('debts.share.toast.cancelled') : t('debts.share.toast.revoked'));
+    } catch (err) {
+      toast.error(translateServerError(err, t, 'debts.share.toast.unshareFailed'));
+      load();
+    } finally {
+      setShareBusy(false);
+    }
+  };
+
+  // Who records payments: once a share is accepted, only the debtor.
+  const canPay = current
+    ? current.shared || current.shareStatus !== 'accepted'
+    : false;
 
   return (
     <div className="max-w-5xl mx-auto p-4 pb-12 space-y-5">
@@ -264,22 +369,32 @@ export default function Debts() {
                       <span className="block text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
                         {d.name}
                       </span>
-                      {d.counterpartyName && (
+                      {listSubtitle(d, t) && (
                         <span className="block text-xs text-gray-500 dark:text-gray-400 truncate">
-                          {d.counterpartyName}
+                          {listSubtitle(d, t)}
                         </span>
                       )}
                     </span>
                     <DebtStatusBadge
-                      status={d.status === 'archived' ? 'archived' : d.progress.status}
+                      status={
+                        d.shared && d.shareStatus === 'pending'
+                          ? 'unconfirmed'
+                          : d.status === 'archived'
+                            ? 'archived'
+                            : d.progress.status
+                      }
                     />
                   </span>
                   <span className="mt-2 block">
                     <ProgressBar pct={d.progress.progressPercent} />
                   </span>
                   <span className="mt-1.5 flex justify-between text-xs tabular-nums text-gray-500 dark:text-gray-400">
-                    <span>{money(d.progress.paid)}</span>
-                    <span>{t('debts.summary.remaining', { amount: money(d.progress.remaining) })}</span>
+                    <span>{debtMoney(d)(d.progress.paid)}</span>
+                    <span>
+                      {t('debts.summary.remaining', {
+                        amount: debtMoney(d)(d.progress.remaining),
+                      })}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -294,15 +409,32 @@ export default function Debts() {
               onToggleArchive={toggleArchive}
               onDelete={() => setConfirmDebt(true)}
             />
-            <DebtPaymentForm
+            <DebtShareBar
               debt={current}
-              remaining={(currentSummary || current.progress).remaining}
-              editing={editingPayment}
-              onCancelEdit={() => setEditingPayment(null)}
-              onSaved={refresh}
+              busy={shareBusy}
+              onShare={() => setShareOpen(true)}
+              onUnshare={() => setConfirmUnshare(true)}
+              onAccept={accept}
+              onDecline={() => setDeclineOpen(true)}
             />
+            {canPay && (
+              <DebtPaymentForm
+                debt={current}
+                remaining={(currentSummary || current.progress).remaining}
+                editing={editingPayment}
+                notice={
+                  current.shared && current.shareStatus === 'pending'
+                    ? t('debts.share.debtor.payAccepts')
+                    : null
+                }
+                onCancelEdit={() => setEditingPayment(null)}
+                onSaved={refresh}
+              />
+            )}
             <DebtHistory
               key={currentId}
+              debt={current}
+              readOnly={!canPay}
               payments={currentSummary?.payments || []}
               autoTransactions={currentSummary?.autoTransactions || []}
               editingId={editingPayment?.id}
@@ -334,6 +466,47 @@ export default function Debts() {
         onCancel={() => setConfirmDebt(false)}
         onConfirm={deleteDebt}
       />
+      {current && (
+        <>
+          <ShareDebtDialog
+            open={shareOpen}
+            debt={current}
+            onClose={() => setShareOpen(false)}
+            onShared={(updated) => {
+              replaceDebt(updated);
+              setSummaryKey((k) => k + 1);
+            }}
+          />
+          <DeclineDebtDialog
+            open={declineOpen}
+            debt={current}
+            busy={shareBusy}
+            onClose={() => setDeclineOpen(false)}
+            onConfirm={decline}
+          />
+          <ConfirmDialog
+            open={confirmUnshare}
+            onOpenChange={(open) => !open && setConfirmUnshare(false)}
+            title={
+              current.shareStatus === 'pending'
+                ? t('debts.share.confirm.cancelTitle')
+                : t('debts.share.confirm.revokeTitle')
+            }
+            description={
+              current.shareStatus === 'pending'
+                ? t('debts.share.confirm.cancelDesc', { name: current.sharedWith?.name })
+                : t('debts.share.confirm.revokeDesc', { name: current.sharedWith?.name })
+            }
+            confirmText={
+              current.shareStatus === 'pending'
+                ? t('debts.share.owner.cancel')
+                : t('debts.share.owner.revoke')
+            }
+            onCancel={() => setConfirmUnshare(false)}
+            onConfirm={unshare}
+          />
+        </>
+      )}
       <ConfirmDialog
         open={Boolean(confirmPayment)}
         onOpenChange={(open) => !open && setConfirmPayment(null)}

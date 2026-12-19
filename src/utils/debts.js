@@ -18,3 +18,20 @@ export const formatDay = (iso) =>
 /** The transaction type that pays a debt off: expenses for i_owe, income otherwise. */
 export const paymentTypeOf = (direction) =>
   direction === 'i_owe' ? 'expense' : 'income';
+
+// Sharing (#119). A debt someone shared with me comes from /debts/shared with
+// `shared: true`; my own debts carry `shareStatus` and `sharedWith`.
+const SHARE_ACTIVE = ['pending', 'accepted'];
+export const isShareActive = (debt) => SHARE_ACTIVE.includes(debt?.shareStatus);
+
+/** Whole days left on a pending share (0 on its last day). */
+export const shareDaysLeft = (expiresAt) =>
+  Math.max(0, Math.ceil((new Date(expiresAt) - Date.now()) / 86400000));
+
+/** Whether I can send this debt of mine to the person who owes it. */
+export const canShare = (debt) =>
+  !debt.shared &&
+  debt.direction === 'owed_to_me' &&
+  debt.status === 'active' &&
+  !debt.linkedCategory &&
+  !isShareActive(debt);
