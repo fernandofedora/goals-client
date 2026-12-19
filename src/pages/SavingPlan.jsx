@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import api from '../api';
 import Button from '../components/ui/button';
@@ -14,6 +14,7 @@ import { cn } from '../lib/utils';
 import { useCurrency } from '../context/CurrencyContext';
 import { getPref, setPref } from '../utils/userStorage';
 import { translateServerError } from '../utils/serverError';
+import { newRequestKey, outcomeUnknown, SAVE_TIMEOUT_MS } from '../utils/requestKey';
 import { categoryOptions } from '../utils/categories';
 import { intlLocale } from '../utils/dateLocale';
 import useLabelledControl from '../hooks/useLabelledControl';
@@ -395,23 +396,38 @@ export default function SavingPlan() {
     }
   };
 
+  // Idempotency key of the contribution being typed: retries reuse it so a
+  // save whose response was lost is not recorded twice. Renewed once saved.
+  const contribKey = useRef(null);
+  if (!contribKey.current) contribKey.current = newRequestKey();
+
   const addContribution = async (e) => {
     e.preventDefault();
     if (!selectedPlanId) return;
     try {
       setLoading(true);
-      await api.post('/savings/contributions', {
-        planId: Number(selectedPlanId),
-        amount: Number(contrForm.amount),
-        date: contrForm.date,
-        note: contrForm.note?.trim() || null,
-      });
+      await api.post(
+        '/savings/contributions',
+        {
+          planId: Number(selectedPlanId),
+          amount: Number(contrForm.amount),
+          date: contrForm.date,
+          note: contrForm.note?.trim() || null,
+          requestId: contribKey.current,
+        },
+        { timeout: SAVE_TIMEOUT_MS },
+      );
+      contribKey.current = newRequestKey();
       setContrForm({ amount: '', date: isoToday, note: '' });
       await reloadSummary();
       e.target.reset();
       toast.success(t('savings.contribAdded'));
     } catch (err) {
-      toast.error(translateServerError(err, t, 'savings.addContribFailed'));
+      toast.error(
+        outcomeUnknown(err)
+          ? t('errors.unconfirmedSave')
+          : translateServerError(err, t, 'savings.addContribFailed'),
+      );
     } finally {
       setLoading(false);
     }

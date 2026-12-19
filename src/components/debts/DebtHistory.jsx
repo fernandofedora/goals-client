@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import IconButton from '../ui/icon-button';
 import Select from '../ui/select';
-import { useCurrency } from '../../context/CurrencyContext';
+import useDebtMoney from '../../hooks/useDebtMoney';
 import { cn } from '../../lib/utils';
 import { formatDay } from '../../utils/debts';
 import { EditIcon, TrashIcon } from './DebtBits';
@@ -31,26 +31,30 @@ function SourceBadge({ auto }) {
  * phones, a table from `sm` up.
  */
 export default function DebtHistory({
+  debt,
   payments,
+  readOnly = false,
   autoTransactions = [],
   editingId,
   onEdit,
   onDelete,
 }) {
   const { t } = useTranslation();
-  const { money } = useCurrency();
+  const { money } = useDebtMoney(debt);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
   const rows = useMemo(
     () =>
       [
-        ...payments.map((p) => ({
-          key: `m-${p.id}`,
+        ...payments.map((p, i) => ({
+          // The other side's payments on a shared debt come without id or note.
+          key: p.id ? `m-${p.id}` : `o-${i}`,
           auto: false,
+          theirs: p.mine === false,
           date: p.date,
           amount: p.amount,
-          text: p.note,
+          text: p.mine === false ? t('debts.share.history.theirs') : p.note,
           payment: p,
         })),
         ...autoTransactions.map((tx) => ({
@@ -61,7 +65,7 @@ export default function DebtHistory({
           text: tx.description,
         })),
       ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
-    [payments, autoTransactions],
+    [payments, autoTransactions, t],
   );
   const hasAuto = autoTransactions.length > 0;
 
@@ -72,10 +76,10 @@ export default function DebtHistory({
   const visible = rows.slice((page - 1) * pageSize, page * pageSize);
 
   const actions = (row) =>
-    row.auto ? (
+    row.auto || row.theirs || readOnly ? (
       <span
         className="text-xs text-gray-400 dark:text-gray-500"
-        title={t('debts.history.autoHint')}
+        title={row.auto ? t('debts.history.autoHint') : undefined}
       >
         —
       </span>
@@ -94,7 +98,7 @@ export default function DebtHistory({
       </div>
     );
 
-  const isEditing = (row) => !row.auto && editingId === row.payment.id;
+  const isEditing = (row) => !row.auto && row.payment.id && editingId === row.payment.id;
 
   const pagerButton =
     'min-h-11 sm:min-h-0 px-3 py-1.5 text-xs rounded-lg border border-[var(--border)] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 disabled:opacity-40 font-medium cursor-pointer disabled:cursor-default';

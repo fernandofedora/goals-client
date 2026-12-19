@@ -5,7 +5,7 @@ import api from '../../api';
 import Button from '../ui/button';
 import Input from '../ui/input';
 import DateInput from '../DateInput';
-import { useCurrency } from '../../context/CurrencyContext';
+import useDebtMoney from '../../hooks/useDebtMoney';
 import { translateServerError } from '../../utils/serverError';
 import { newRequestKey, outcomeUnknown, SAVE_TIMEOUT_MS } from '../../utils/requestKey';
 import { cn } from '../../lib/utils';
@@ -19,9 +19,16 @@ const empty = () => ({ amount: '', date: isoToday(), note: '' });
  * Add a payment to `debt`, or edit `editing` when set. The amount is capped by
  * what is left (plus the payment's own amount when editing).
  */
-export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit, onSaved }) {
+export default function DebtPaymentForm({
+  debt,
+  remaining,
+  editing,
+  notice,
+  onCancelEdit,
+  onSaved,
+}) {
   const { t } = useTranslation();
-  const { symbol, money } = useCurrency();
+  const { symbol, money } = useDebtMoney(debt);
   const uid = useId();
   const fieldId = (name) => `${uid}-${name}`;
   const [form, setForm] = useState(empty);
@@ -85,7 +92,7 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
     } catch (err) {
       setError(
         outcomeUnknown(err)
-          ? t('debts.toast.unconfirmed')
+          ? t('errors.unconfirmedSave')
           : translateServerError(err, t, 'debts.toast.paymentFailed'),
       );
     } finally {
@@ -119,6 +126,11 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
       </div>
       {!paidOff && (
         <form onSubmit={submit} noValidate className="px-5 py-5 space-y-4">
+          {notice && !editing && (
+            <p className="text-xs rounded-lg px-3 py-2 bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800">
+              {notice}
+            </p>
+          )}
           {debt.linkedCategory && !editing && (
             <p className="text-xs rounded-lg px-3 py-2 bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800">
               {t(`debts.payment.linkedNotice.${dir}`, {

@@ -547,7 +547,15 @@
     "subtotal": "Subtotal",
     "pageSubtitle": "Your income, spending and balances for the period you pick.",
     "noSubcategory": "No subcategory",
-    "transfersNote": "Moved between your accounts this period: {{amount}}. It doesn't count as income or expense."
+    "transfersNote": "Moved between your accounts this period: {{amount}}. It doesn't count as income or expense.",
+    "debts": {
+      "title": "Debts",
+      "subtitle": "Still to collect and still to pay, with the ones due soonest",
+      "viewAll": "View all",
+      "noDueDate": "No due date",
+      "more_one": "And {{count}} more",
+      "more_other": "And {{count}} more"
+    }
   },
   "scheduledPayments": {
     "title": "Scheduled Payments",
@@ -868,7 +876,8 @@
       "ahead": "Ahead",
       "behind": "Behind",
       "completed": "Paid off",
-      "archived": "Archived"
+      "archived": "Archived",
+      "unconfirmed": "Awaiting reply"
     },
     "form": {
       "newTitle": "New debt",
@@ -922,7 +931,6 @@
       "created": "Debt created",
       "updated": "Debt updated",
       "saveFailed": "Couldn't save the debt",
-      "unconfirmed": "We couldn't confirm it was saved. Check your connection and try again; it won't be saved twice.",
       "archived": "Debt archived",
       "unarchived": "Debt reactivated",
       "deleted": "Debt deleted",
@@ -1030,6 +1038,95 @@
       "deleteDebtDesc": "The debt and all its payments will be deleted. This can't be undone.",
       "deletePaymentTitle": "Delete payment",
       "deletePaymentDesc": "The payment will be removed from the debt's progress. This can't be undone."
+    },
+    "share": {
+      "form": {
+        "amountLocked": "Accepted by the other person: the amount can no longer change.",
+        "amountRestarts": "Changing the amount gives the other person 15 new days to respond."
+      },
+      "sharedBy": "Shared by {{name}}",
+      "from": "From {{name}}",
+      "chip": {
+        "pending": "Sent to {{name}} · awaiting reply",
+        "accepted": "Shared with {{name}}",
+        "declined": "Declined by {{name}}",
+        "expired": "{{name}} didn't reply",
+        "cancelled": "Sending cancelled",
+        "revoked": "No longer shared"
+      },
+      "expiresIn_one": "expires in {{count}} day",
+      "expiresIn_other": "expires in {{count}} days",
+      "history": {
+        "theirs": "Recorded by the other person"
+      },
+      "debtor": {
+        "pendingTitle": "{{name}} sent you this debt",
+        "pendingBody": "Awaiting your reply · {{expiresIn}}. Accept it if you recognize it; otherwise decline it.",
+        "accept": "Accept",
+        "decline": "Decline",
+        "acceptedBody": "You record the payments; {{name}} sees the amount and date of each one, not your notes.",
+        "payAccepts": "Recording a payment also accepts this debt."
+      },
+      "owner": {
+        "pendingTitle": "Sent to {{name}}",
+        "pendingBody": "Awaiting their reply · {{expiresIn}}. Nothing is accepted without an answer.",
+        "cancel": "Cancel sending",
+        "acceptedTitle": "{{name}} accepted the debt",
+        "acceptedBody": "{{name}} records the payments now. You see the amount and date of each one.",
+        "revoke": "Stop sharing",
+        "declinedTitle": "{{name}} declined the debt",
+        "declinedBody": "It can't be sent to the same person again.",
+        "sendOther": "Send to someone else",
+        "expiredTitle": "{{name}} didn't reply in time",
+        "expiredBody": "The request expired after 15 days without an answer.",
+        "resend": "Send again",
+        "send": "Send to the person who owes",
+        "noneBody": "Does the person who owes you use Goals? Send them this debt so they record their own payments.",
+        "cancelledBody": "You cancelled sending it. You can send it again.",
+        "revokedBody": "You stopped sharing it. The payments recorded so far stay."
+      },
+      "dialog": {
+        "title": "Send this debt",
+        "description": "Ask the person who owes you for their code. They find it in their Goals profile.",
+        "codeLabel": "Their code",
+        "codeHint": "8 letters and numbers, like ABCD-2345.",
+        "codeRequired": "Enter their code.",
+        "find": "Find",
+        "looking": "Looking…",
+        "lookupFailed": "Couldn't check that code. Try again.",
+        "confirm": "Send “{{debt}}” to {{name}}?",
+        "point15Days": "They have 15 days to accept or decline it. If they don't answer, it expires.",
+        "pointSees": "They see the name, the amount, the due date and the progress, not your note.",
+        "pointPayments": "Once accepted, they record the payments and you can no longer change the amount.",
+        "back": "Back",
+        "send": "Send to {{name}}",
+        "sending": "Sending…"
+      },
+      "decline": {
+        "title": "Decline this debt?",
+        "description": "{{name}} will be told you don't recognize it, and it disappears from your debts.",
+        "block": "Block {{name}}",
+        "blockHint": "They won't be able to send you debts. You can unblock them from your profile.",
+        "confirm": "Decline"
+      },
+      "confirm": {
+        "cancelTitle": "Cancel sending?",
+        "cancelDesc": "{{name}} will no longer see this debt. You can send it again later.",
+        "revokeTitle": "Stop sharing?",
+        "revokeDesc": "{{name}} will no longer see this debt or record payments. The payments recorded so far stay."
+      },
+      "toast": {
+        "sent": "Sent to {{name}}",
+        "sendFailed": "Couldn't send the debt",
+        "accepted": "Debt accepted",
+        "declined": "Debt declined",
+        "declinedBlocked": "Debt declined; you blocked {{name}}",
+        "respondFailed": "Couldn't save your answer",
+        "cancelled": "Sending cancelled",
+        "revoked": "Stopped sharing",
+        "unshareFailed": "Couldn't change the sharing",
+        "gone": "That debt is no longer available"
+      }
     }
   },
   "accountsPage": {
@@ -1271,6 +1368,25 @@
       "disableHint": "Enter your password and a code from the app (or a recovery code).",
       "disabled": "Two-step verification turned off",
       "failed": "Couldn't complete the step"
+    },
+    "sharing": {
+      "title": "Sharing",
+      "subtitle": "Receive debts from other people",
+      "yourCode": "Your code",
+      "codeHint": "Give it to someone who wants to send you a debt. With the code they only see your first name and last initial.",
+      "copy": "Copy",
+      "copied": "Code copied",
+      "copyFailed": "Couldn't copy the code",
+      "regenerate": "New code",
+      "regenerateTitle": "Get a new code?",
+      "regenerateDesc": "Your current code stops working. Debts already sent to you are not affected.",
+      "regenerated": "You have a new code",
+      "regenerateFailed": "Couldn't create a new code",
+      "blocked": "Blocked people",
+      "noBlocked": "You haven't blocked anyone.",
+      "unblock": "Unblock",
+      "unblocked": "You unblocked {{name}}",
+      "unblockFailed": "Couldn't unblock"
     }
   },
   "admin": {
@@ -1389,6 +1505,7 @@
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
+    "unconfirmedSave": "We couldn't confirm it was saved. Check your connection and try again; it won't be saved twice.",
     "server": {
       "noToken": "No session token. Please sign in again.",
       "invalidToken": "Your session is invalid. Please sign in again.",
@@ -1452,7 +1569,19 @@
       "debtPaymentTooHigh": "The payment exceeds the outstanding balance.",
       "debtBelowPaid": "The amount can't be lower than what's already been paid.",
       "debtCategoryType": "The category type doesn't match the debt.",
-      "debtCategoryTaken": "That category is already linked to another active debt."
+      "debtCategoryTaken": "That category is already linked to another active debt.",
+      "shareOwedOnly": "Only debts you are owed can be sent.",
+      "shareActiveOnly": "Only active debts can be sent.",
+      "shareLinked": "A shared debt can't have a linked category. Unlink it first.",
+      "shareCodeNotFound": "Nobody has that code. Check it and try again.",
+      "shareSelf": "That's your own code.",
+      "shareAlready": "This debt is already shared.",
+      "shareDeclined": "That person already declined this debt.",
+      "shareNotShared": "This debt isn't shared.",
+      "shareGone": "This debt is no longer available.",
+      "shareOwnerReadOnly": "Once accepted, the person who owes records the payments.",
+      "shareLocked": "The amount and type of an accepted debt can't change.",
+      "shareDirection": "A shared debt must be one you are owed."
     }
   },
   "quickAdd": {
@@ -1829,5 +1958,26 @@
   "pwa": {
     "updateAvailable": "A new version of Goals is available",
     "reload": "Reload"
+  },
+  "notifications": {
+    "label": "Notifications",
+    "labelUnread_one": "Notifications, {{count}} unread",
+    "labelUnread_other": "Notifications, {{count}} unread",
+    "title": "Notifications",
+    "readAll": "Mark all as read",
+    "empty": "Nothing new.",
+    "unread": "Unread",
+    "types": {
+      "generic": "You have a new notification",
+      "debt_received": "{{name}} sent you a debt of {{amount}} to confirm: {{debt}}",
+      "debt_accepted": "{{name}} accepted {{debt}}",
+      "debt_declined": "{{name}} declined {{debt}}",
+      "debt_expired": "{{name}} didn't reply to {{debt}} in time",
+      "debt_cancelled": "{{name}} cancelled {{debt}}",
+      "debt_revoked": "{{name}} stopped sharing {{debt}}",
+      "debt_amount_changed": "{{name}} changed {{debt}} to {{amount}}. You have 15 days to reply.",
+      "debt_expiring_one": "{{debt}} from {{name}} expires in {{count}} day",
+      "debt_expiring_other": "{{debt}} from {{name}} expires in {{count}} days"
+    }
   }
 }

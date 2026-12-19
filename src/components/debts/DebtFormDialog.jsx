@@ -142,7 +142,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
     } catch (err) {
       setError(
         outcomeUnknown(err)
-          ? t('debts.toast.unconfirmed')
+          ? t('errors.unconfirmedSave')
           : translateServerError(err, t, 'debts.toast.saveFailed'),
       );
     } finally {
@@ -151,6 +151,15 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
   };
 
   const dir = form.direction;
+  // While shared, the debt stays "owed to me" without a linked category, and
+  // once accepted its amounts belong to both sides (the server enforces it).
+  const shareActive = ['pending', 'accepted'].includes(debt?.shareStatus);
+  const amountLocked = debt?.shareStatus === 'accepted';
+  const amountHint = amountLocked
+    ? t('debts.share.form.amountLocked')
+    : debt?.shareStatus === 'pending'
+      ? t('debts.share.form.amountRestarts')
+      : undefined;
   return (
     <>
       <SheetDialog
@@ -159,28 +168,29 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
         title={debt ? t('debts.form.editTitle') : t('debts.form.newTitle')}
       >
         <form onSubmit={submit} noValidate className="space-y-4">
-          <fieldset>
-            <legend className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1.5">
-              {t('debts.form.direction')}
-            </legend>
-            <div className="grid grid-cols-2 gap-2">
-              {DIRECTIONS.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  aria-pressed={dir === d}
-                  onClick={() =>
-                    set(
-                      d === dir
-                        ? { direction: d }
-                        : { direction: d, linkedCategoryId: '' },
-                    )
-                  }
-                  className={cn(
-                    'min-h-11 rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer text-left',
-                    dir === d
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
-                      : 'border-[var(--border)] text-gray-600 dark:text-gray-300 hover:border-indigo-400',
+          {!shareActive && (
+            <fieldset>
+              <legend className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1.5">
+                {t('debts.form.direction')}
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                {DIRECTIONS.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={dir === d}
+                    onClick={() =>
+                      set(
+                        d === dir
+                          ? { direction: d }
+                          : { direction: d, linkedCategoryId: '' },
+                      )
+                    }
+                    className={cn(
+                      'min-h-11 rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer text-left',
+                      dir === d
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
+                        : 'border-[var(--border)] text-gray-600 dark:text-gray-300 hover:border-indigo-400',
                   )}
                 >
                   <span className="block">{t(`debts.tabs.${d}`)}</span>
@@ -191,6 +201,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
               ))}
             </div>
           </fieldset>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField id={fieldId('name')} label={t('debts.form.name')}>
@@ -220,6 +231,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
             <FormField
               id={fieldId('amount')}
               label={t('debts.form.principal', { symbol })}
+              hint={amountHint}
             >
               <Input
                 id={fieldId('amount')}
@@ -228,6 +240,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
                 inputMode="decimal"
                 step="0.01"
                 min="0.01"
+                disabled={amountLocked}
                 value={form.principalAmount}
                 onChange={onField}
                 placeholder="0.00"
@@ -245,6 +258,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
                 inputMode="decimal"
                 step="0.01"
                 min="0"
+                disabled={amountLocked}
                 value={form.initialPaid}
                 onChange={onField}
                 placeholder="0.00"
@@ -269,25 +283,27 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
               />
             </FormField>
           </div>
-          <FormField
-            id={fieldId('category')}
-            label={t('debts.form.linkedCategory')}
-            hint={t(`debts.form.linkedCategoryHint.${dir}`)}
-          >
-            <Select
+          {!shareActive && (
+            <FormField
               id={fieldId('category')}
-              name="linkedCategoryId"
-              value={form.linkedCategoryId}
-              onChange={onField}
+              label={t('debts.form.linkedCategory')}
+              hint={t(`debts.form.linkedCategoryHint.${dir}`)}
             >
-              <option value="">{t('debts.form.noCategory')}</option>
-              {categoryChoices.map((o) => (
-                <option key={o.id} value={String(o.id)}>
-                  {o.label}
-                </option>
-              ))}
-            </Select>
-          </FormField>
+              <Select
+                id={fieldId('category')}
+                name="linkedCategoryId"
+                value={form.linkedCategoryId}
+                onChange={onField}
+              >
+                <option value="">{t('debts.form.noCategory')}</option>
+                {categoryChoices.map((o) => (
+                  <option key={o.id} value={String(o.id)}>
+                    {o.label}
+                  </option>
+                ))}
+              </Select>
+            </FormField>
+          )}
           <FormField id={fieldId('note')} label={t('debts.form.note')}>
             <Input
               id={fieldId('note')}

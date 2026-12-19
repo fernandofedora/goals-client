@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import IconButton from '../ui/icon-button';
-import { useCurrency } from '../../context/CurrencyContext';
+import useDebtMoney from '../../hooks/useDebtMoney';
 import {
   ArchiveIcon,
   DebtStatusBadge,
@@ -14,7 +14,7 @@ import { formatDay } from '../../utils/debts';
 /** Progress of the selected debt: ring, bar, key figures and its actions. */
 export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, onDelete }) {
   const { t } = useTranslation();
-  const { money } = useCurrency();
+  const { money } = useDebtMoney(debt);
   const progress = summary || debt.progress;
   const pct = Math.round(progress.progressPercent);
   const dir = debt.direction;
@@ -51,10 +51,16 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
             <h2 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white break-words">
               {debt.name}
             </h2>
-            {debt.counterpartyName && (
+            {debt.shared ? (
               <p className="text-sm text-[var(--muted-foreground)] mt-0.5">
-                {t(`debts.summary.with.${dir}`, { name: debt.counterpartyName })}
+                {t('debts.share.sharedBy', { name: debt.fromName })}
               </p>
+            ) : (
+              debt.counterpartyName && (
+                <p className="text-sm text-[var(--muted-foreground)] mt-0.5">
+                  {t(`debts.summary.with.${dir}`, { name: debt.counterpartyName })}
+                </p>
+              )
             )}
             {linked && (
               <p className="mt-1.5 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 font-medium">
@@ -62,24 +68,26 @@ export default function DebtSummary({ debt, summary, onEdit, onToggleArchive, on
               </p>
             )}
           </div>
-          <div className="flex items-center gap-1 -mr-2 -mt-1">
-            <IconButton onClick={onEdit} title={t('debts.actions.edit')}>
-              <EditIcon />
-            </IconButton>
-            <IconButton
-              onClick={onToggleArchive}
-              title={
-                debt.status === 'archived'
-                  ? t('debts.actions.unarchive')
-                  : t('debts.actions.archive')
-              }
-            >
-              <ArchiveIcon />
-            </IconButton>
-            <IconButton onClick={onDelete} title={t('debts.actions.delete')} danger>
-              <TrashIcon />
-            </IconButton>
-          </div>
+          {!debt.shared && (
+            <div className="flex items-center gap-1 -mr-2 -mt-1">
+              <IconButton onClick={onEdit} title={t('debts.actions.edit')}>
+                <EditIcon />
+              </IconButton>
+              <IconButton
+                onClick={onToggleArchive}
+                title={
+                  debt.status === 'archived'
+                    ? t('debts.actions.unarchive')
+                    : t('debts.actions.archive')
+                }
+              >
+                <ArchiveIcon />
+              </IconButton>
+              <IconButton onClick={onDelete} title={t('debts.actions.delete')} danger>
+                <TrashIcon />
+              </IconButton>
+            </div>
+          )}
         </div>
 
         <div className="mt-5 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">

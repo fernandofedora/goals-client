@@ -87,6 +87,23 @@ const SERVER_MESSAGE_KEYS = {
     'errors.server.debtCategoryType',
   'Esa categoría ya está vinculada a otra deuda activa':
     'errors.server.debtCategoryTaken',
+  // Debt sharing
+  'Solo puedes compartir deudas que te deben': 'errors.server.shareOwedOnly',
+  'Solo puedes compartir deudas activas': 'errors.server.shareActiveOnly',
+  'Una deuda compartida no puede tener una categoría vinculada':
+    'errors.server.shareLinked',
+  'No encontramos a nadie con ese código': 'errors.server.shareCodeNotFound',
+  'No puedes compartir una deuda contigo mismo': 'errors.server.shareSelf',
+  'La deuda ya está compartida': 'errors.server.shareAlready',
+  'Esta persona ya rechazó la deuda': 'errors.server.shareDeclined',
+  'La deuda no está compartida': 'errors.server.shareNotShared',
+  'Esta deuda ya no está disponible': 'errors.server.shareGone',
+  'Los abonos de una deuda aceptada los registra quien debe':
+    'errors.server.shareOwnerReadOnly',
+  'No puedes cambiar el monto ni el tipo de una deuda aceptada':
+    'errors.server.shareLocked',
+  'Una deuda compartida tiene que ser de las que te deben':
+    'errors.server.shareDirection',
   // Investments
   'Selecciona una acción o ETF': 'errors.server.investmentSymbolRequired',
   'Símbolo no encontrado': 'errors.server.investmentSymbolNotFound',

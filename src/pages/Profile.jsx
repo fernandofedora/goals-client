@@ -6,6 +6,7 @@ import Input from '../components/ui/input';
 import Alert from '../components/ui/alert';
 import Switch from '../components/ui/switch';
 import TwoFactorSection from '../components/profile/TwoFactorSection';
+import SharingSection from '../components/profile/SharingSection';
 import { cn } from '../lib/utils';
 import { intlLocale } from '../utils/dateLocale';
 import { translateServerError } from '../utils/serverError';
@@ -700,6 +701,15 @@ export default function Profile() {
             subtitle={t('profile.twoFactor.subtitle')}
           >
             <TwoFactorSection />
+          </Card>
+
+          <Card
+            icon="🤝"
+            accent={heroColor}
+            title={t('profile.sharing.title')}
+            subtitle={t('profile.sharing.subtitle')}
+          >
+            <SharingSection />
           </Card>
 
           <Card
