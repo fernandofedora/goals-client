@@ -547,7 +547,15 @@
     "subtotal": "Subtotal",
     "pageSubtitle": "Tus ingresos, gastos y saldos del periodo que elijas.",
     "noSubcategory": "Sin subcategoría",
-    "transfersNote": "Movimientos entre tus cuentas en este periodo: {{amount}}. No cuentan como ingreso ni gasto."
+    "transfersNote": "Movimientos entre tus cuentas en este periodo: {{amount}}. No cuentan como ingreso ni gasto.",
+    "debts": {
+      "title": "Deudas",
+      "subtitle": "Lo que falta cobrar y pagar, con las que vencen antes",
+      "viewAll": "Ver todas",
+      "noDueDate": "Sin fecha límite",
+      "more_one": "Y {{count}} más",
+      "more_other": "Y {{count}} más"
+    }
   },
   "scheduledPayments": {
     "title": "Pagos Programados",

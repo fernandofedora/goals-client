@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import api from '../api';
 import Button from '../components/ui/button';
@@ -40,6 +41,9 @@ export default function Debts() {
   const [editingPayment, setEditingPayment] = useState(null);
   const [confirmDebt, setConfirmDebt] = useState(false);
   const [confirmPayment, setConfirmPayment] = useState(null);
+  // ?debt=<publicId> opens that debt (links from the Dashboard).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const linkedId = searchParams.get('debt');
 
   const load = useCallback(async () => {
     try {
@@ -56,6 +60,17 @@ export default function Debts() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!loaded || !linkedId) return;
+    const linked = debts.find((d) => d.publicId === linkedId);
+    if (linked) {
+      setTab(linked.direction);
+      setPref(TAB_PREF, linked.direction);
+      setSelectedId(linked.publicId);
+    }
+    setSearchParams({}, { replace: true });
+  }, [loaded, linkedId, debts, setSearchParams]);
 
   const inTab = useMemo(
     () => debts.filter((d) => d.direction === tab).sort(byStatus),

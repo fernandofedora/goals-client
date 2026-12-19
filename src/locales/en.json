@@ -547,7 +547,15 @@
     "subtotal": "Subtotal",
     "pageSubtitle": "Your income, spending and balances for the period you pick.",
     "noSubcategory": "No subcategory",
-    "transfersNote": "Moved between your accounts this period: {{amount}}. It doesn't count as income or expense."
+    "transfersNote": "Moved between your accounts this period: {{amount}}. It doesn't count as income or expense.",
+    "debts": {
+      "title": "Debts",
+      "subtitle": "Still to collect and still to pay, with the ones due soonest",
+      "viewAll": "View all",
+      "noDueDate": "No due date",
+      "more_one": "And {{count}} more",
+      "more_other": "And {{count}} more"
+    }
   },
   "scheduledPayments": {
     "title": "Scheduled Payments",

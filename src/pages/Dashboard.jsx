@@ -5,6 +5,7 @@ import NetWorthCard from '../components/NetWorthCard';
 import CardLimitAlert from '../components/CardLimitAlert';
 import TopTagsCard from '../components/TopTagsCard';
 import DashboardBudgets from '../components/budgets/DashboardBudgets';
+import DashboardDebts from '../components/debts/DashboardDebts';
 import PageHeader from '../components/ui/page-header';
 import { cn } from '../lib/utils';
 import api from '../api';
@@ -954,6 +955,8 @@ export default function Dashboard() {
       </div>
 
       <TopTagsCard />
+
+      <DashboardDebts refreshKey={refreshTick} />
 
       {/* ── Budget vs Actual (with Monthly / Category toggle) ── */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[var(--border)] shadow-sm p-5">
