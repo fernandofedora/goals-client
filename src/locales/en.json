@@ -1575,7 +1575,6 @@
       "shareLinked": "A shared debt can't have a linked category. Unlink it first.",
       "shareCodeNotFound": "Nobody has that code. Check it and try again.",
       "shareSelf": "That's your own code.",
-      "shareRefused": "This debt can't be sent to that person.",
       "shareAlready": "This debt is already shared.",
       "shareDeclined": "That person already declined this debt.",
       "shareNotShared": "This debt isn't shared.",

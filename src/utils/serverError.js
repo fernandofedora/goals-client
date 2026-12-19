@@ -94,7 +94,6 @@ const SERVER_MESSAGE_KEYS = {
     'errors.server.shareLinked',
   'No encontramos a nadie con ese código': 'errors.server.shareCodeNotFound',
   'No puedes compartir una deuda contigo mismo': 'errors.server.shareSelf',
-  'No se puede enviar la deuda a este usuario': 'errors.server.shareRefused',
   'La deuda ya está compartida': 'errors.server.shareAlready',
   'Esta persona ya rechazó la deuda': 'errors.server.shareDeclined',
   'La deuda no está compartida': 'errors.server.shareNotShared',

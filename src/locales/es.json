@@ -1575,7 +1575,6 @@
       "shareLinked": "Una deuda compartida no puede tener una categoría vinculada. Desvincúlala primero.",
       "shareCodeNotFound": "Nadie tiene ese código. Revísalo e inténtalo de nuevo.",
       "shareSelf": "Ese es tu propio código.",
-      "shareRefused": "No se puede enviar la deuda a esa persona.",
       "shareAlready": "Esta deuda ya está compartida.",
       "shareDeclined": "Esa persona ya rechazó esta deuda.",
       "shareNotShared": "Esta deuda no está compartida.",
