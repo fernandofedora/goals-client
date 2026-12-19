@@ -922,7 +922,6 @@
       "created": "Deuda creada",
       "updated": "Deuda actualizada",
       "saveFailed": "No se pudo guardar la deuda",
-      "unconfirmed": "No pudimos confirmar si se guardó. Revisa tu conexión e inténtalo de nuevo; no se guardará dos veces.",
       "archived": "Deuda archivada",
       "unarchived": "Deuda reactivada",
       "deleted": "Deuda eliminada",
@@ -1389,6 +1388,7 @@
   },
   "errors": {
     "generic": "Algo salió mal. Por favor, inténtalo de nuevo.",
+    "unconfirmedSave": "No pudimos confirmar si se guardó. Revisa tu conexión e inténtalo de nuevo; no se guardará dos veces.",
     "server": {
       "noToken": "No hay token de sesión. Por favor, inicia sesión de nuevo.",
       "invalidToken": "Tu sesión no es válida. Por favor, inicia sesión de nuevo.",

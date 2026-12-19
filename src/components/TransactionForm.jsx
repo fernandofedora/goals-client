@@ -16,6 +16,7 @@ import {
   DEFAULT_CATEGORY_COLOR,
 } from '../utils/categories';
 import useLabelledControl from '../hooks/useLabelledControl';
+import { newRequestKey, outcomeUnknown, SAVE_TIMEOUT_MS } from '../utils/requestKey';
 
 const todayISO = () => {
   const d = new Date();
@@ -237,6 +238,10 @@ export default function TransactionForm({
   const idp = useId();
   const descRef = useRef(null);
   const addAnotherRef = useRef(false);
+  // Idempotency key of the entry being typed: every retry reuses it, so a save
+  // whose response was lost is not recorded twice. Renewed once it is saved.
+  const requestKey = useRef(null);
+  if (!requestKey.current) requestKey.current = newRequestKey();
 
   const [txMode, setTxMode] = useState('expense');
   const [expense, setExpense] = useState(() =>
@@ -359,7 +364,12 @@ export default function TransactionForm({
     addAnotherRef.current = false;
     setSubmitting(true);
     try {
-      await api.post('/transactions', buildPayload());
+      await api.post(
+        '/transactions',
+        { ...buildPayload(), requestId: requestKey.current },
+        { timeout: SAVE_TIMEOUT_MS },
+      );
+      requestKey.current = newRequestKey();
       if (txMode === 'expense') {
         // Keep the payment method between entries: people log several
         // purchases with the same card in a row.
@@ -377,11 +387,13 @@ export default function TransactionForm({
       form.reset(); // Clear native browser validation state (removes :user-invalid)
       onCreated?.({ addAnother });
       if (addAnother) descRef.current?.focus();
-    } catch {
+    } catch (err) {
       toast.error(
-        txMode === 'expense'
-          ? t('addTransaction.addExpenseFailed')
-          : t('addTransaction.addIncomeFailed'),
+        outcomeUnknown(err)
+          ? t('errors.unconfirmedSave')
+          : txMode === 'expense'
+            ? t('addTransaction.addExpenseFailed')
+            : t('addTransaction.addIncomeFailed'),
       );
     } finally {
       setSubmitting(false);

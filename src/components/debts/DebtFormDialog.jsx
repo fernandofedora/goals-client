@@ -142,7 +142,7 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
     } catch (err) {
       setError(
         outcomeUnknown(err)
-          ? t('debts.toast.unconfirmed')
+          ? t('errors.unconfirmedSave')
           : translateServerError(err, t, 'debts.toast.saveFailed'),
       );
     } finally {

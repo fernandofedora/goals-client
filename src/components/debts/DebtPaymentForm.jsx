@@ -85,7 +85,7 @@ export default function DebtPaymentForm({ debt, remaining, editing, onCancelEdit
     } catch (err) {
       setError(
         outcomeUnknown(err)
-          ? t('debts.toast.unconfirmed')
+          ? t('errors.unconfirmedSave')
           : translateServerError(err, t, 'debts.toast.paymentFailed'),
       );
     } finally {
