@@ -922,6 +922,7 @@
       "created": "Debt created",
       "updated": "Debt updated",
       "saveFailed": "Couldn't save the debt",
+      "unconfirmed": "We couldn't confirm it was saved. Check your connection and try again; it won't be saved twice.",
       "archived": "Debt archived",
       "unarchived": "Debt reactivated",
       "deleted": "Debt deleted",

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import api from '../../api';
@@ -10,6 +10,7 @@ import DateInput from '../DateInput';
 import useDiscardGuard from '../../hooks/useDiscardGuard';
 import { useCurrency } from '../../context/CurrencyContext';
 import { translateServerError } from '../../utils/serverError';
+import { newRequestKey, outcomeUnknown, SAVE_TIMEOUT_MS } from '../../utils/requestKey';
 import { cn } from '../../lib/utils';
 import { DIRECTIONS, isoToday, paymentTypeOf } from '../../utils/debts';
 import { categoryOptions } from '../../utils/categories';
@@ -56,11 +57,14 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [categories, setCategories] = useState([]);
+  // One key per opening: every retry of this create reuses it (see requestKey).
+  const createKey = useRef(null);
 
   useEffect(() => {
     if (open) {
       setForm(initial);
       setError('');
+      createKey.current = newRequestKey();
     }
   }, [open, initial]);
 
@@ -128,14 +132,19 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
     };
     setSaving(true);
     try {
+      const config = { timeout: SAVE_TIMEOUT_MS };
       const res = debt
-        ? await api.put(`/debts/${debt.publicId}`, body)
-        : await api.post('/debts', body);
+        ? await api.put(`/debts/${debt.publicId}`, body, config)
+        : await api.post('/debts', { ...body, publicId: createKey.current }, config);
       toast.success(debt ? t('debts.toast.updated') : t('debts.toast.created'));
       onSaved(res.data);
       onClose();
     } catch (err) {
-      setError(translateServerError(err, t, 'debts.toast.saveFailed'));
+      setError(
+        outcomeUnknown(err)
+          ? t('debts.toast.unconfirmed')
+          : translateServerError(err, t, 'debts.toast.saveFailed'),
+      );
     } finally {
       setSaving(false);
     }
