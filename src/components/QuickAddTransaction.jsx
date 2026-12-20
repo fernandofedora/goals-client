@@ -151,10 +151,10 @@ export default function QuickAddTransaction({
                 onDirtyChange={setDirty}
               />
             )}
+            {discardDialog}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-      {discardDialog}
     </>
   );
 }
