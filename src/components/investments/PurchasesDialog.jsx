@@ -185,19 +185,21 @@ export default function PurchasesDialog({
                 </ul>
               )}
             </div>
+
+            {/* Inside the content: as a sibling, a tap on it would count as a press
+                outside the history and close it on touch screens. */}
+            <ConfirmDialog
+              open={!!deleteTarget}
+              onOpenChange={(o) => !o && setDeleteTarget(null)}
+              title={t('investments.history.deleteTitle')}
+              description={t('investments.history.deleteHint')}
+              confirmText={t('common.delete')}
+              onConfirm={handleDelete}
+              onCancel={() => setDeleteTarget(null)}
+            />
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(o) => !o && setDeleteTarget(null)}
-        title={t('investments.history.deleteTitle')}
-        description={t('investments.history.deleteHint')}
-        confirmText={t('common.delete')}
-        onConfirm={handleDelete}
-        onCancel={() => setDeleteTarget(null)}
-      />
     </>
   );
 }

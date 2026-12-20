@@ -335,10 +335,10 @@ export default function EditTransactionDialog({
                 {t('editTransaction.saveChanges')}
               </Button>
             </div>
+            {discardDialog}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-      {discardDialog}
     </>
   );
 }

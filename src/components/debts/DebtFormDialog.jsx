@@ -333,8 +333,8 @@ export default function DebtFormDialog({ open, debt, direction, onClose, onSaved
             </Button>
           </div>
         </form>
+        {discardDialog}
       </SheetDialog>
-      {discardDialog}
     </>
   );
 }

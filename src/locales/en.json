@@ -1942,7 +1942,7 @@
   },
   "discardChanges": {
     "title": "Discard changes?",
-    "description": "What you typed in this transaction hasn't been saved. If you close now, it will be lost.",
+    "description": "What you typed hasn't been saved. If you close now, it will be lost.",
     "confirm": "Discard",
     "keepEditing": "Keep editing"
   },
