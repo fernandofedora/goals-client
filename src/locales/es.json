@@ -1942,7 +1942,7 @@
   },
   "discardChanges": {
     "title": "¿Descartar los cambios?",
-    "description": "Lo que escribiste en esta transacción no se ha guardado. Si cierras ahora, se perderá.",
+    "description": "Lo que escribiste no se ha guardado. Si cierras ahora, se perderá.",
     "confirm": "Descartar",
     "keepEditing": "Seguir editando"
   },
