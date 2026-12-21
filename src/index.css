@@ -236,6 +236,17 @@ body {
   color: var(--muted-foreground);
 }
 
+/* iOS Safari zooms the page in when a field smaller than 16px gets focus and
+   stays zoomed, cutting off the right side of dialogs. Touch screens only; the
+   smaller size stays with a mouse. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='color'], .text-lg),
+  select,
+  textarea {
+    font-size: 16px !important; /* over inline styles too */
+  }
+}
+
 /* ── Form Validation ──────────────────────────────────────────────────────── */
 input:user-invalid,
 textarea:user-invalid,
