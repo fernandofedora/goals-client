@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import api from '../api';
-import { consumeExpiredNotice } from '../utils/session';
+import { consumeExpiredNotice, safeReturnPath } from '../utils/session';
 import { translateServerError } from '../utils/serverError';
 import PasswordInput from '../components/auth/PasswordInput';
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -50,7 +51,7 @@ export default function Login() {
   const startSession = (data) => {
     localStorage.setItem('token', data.token);
     if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
-    navigate('/');
+    navigate(safeReturnPath(location.state?.from), { replace: true });
   };
 
   const backToPassword = () => {
