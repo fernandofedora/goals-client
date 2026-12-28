@@ -555,6 +555,39 @@
       "noDueDate": "No due date",
       "more_one": "And {{count}} more",
       "more_other": "And {{count}} more"
+    },
+    "customize": {
+      "button": "Customize",
+      "title": "Customize your view",
+      "description": "Turn cards on or off and drag them into the order you want. The overview at the top always stays.",
+      "move": "Move {{name}}",
+      "reset": "Reset to default",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Dashboard updated",
+      "saveFailed": "Your changes weren't saved. Check your connection and try again.",
+      "allHidden": "Every card is hidden. Choose the ones you want to see.",
+      "dnd": {
+        "instructions": "To move a card, press Space or Enter on its handle, use the up and down arrows to move it, then press Space or Enter again to drop it. Press Escape to cancel.",
+        "picked": "Picked up {{name}}. It is in position {{position}} of {{total}}.",
+        "over": "{{name}} moved to position {{position}} of {{total}}.",
+        "dropped": "{{name}} dropped in position {{position}} of {{total}}.",
+        "cancelled": "Move cancelled. {{name}} stays in position {{position}} of {{total}}."
+      },
+      "cards": {
+        "netWorth": "Accounts, investments and debts at the close of each month",
+        "incomeVsExpenses": "Bars for each month of the year or the chosen range",
+        "expenseCategories": "Where the period's spending went",
+        "incomeCategories": "Where the period's income came from",
+        "topTags": "Spending per tag in the last 30 days",
+        "debts": "What's left to collect and to pay",
+        "budgetTracking": "The month's budget against what you spent",
+        "monthlyBalance": "Opening and closing balance of the month",
+        "paymentMethods": "Spending split between cash, cards and accounts",
+        "cardUsage": "What you spent with each credit card",
+        "bankAccounts": "Current balance of each account",
+        "isolatedAccounts": "Accounts kept out of your totals"
+      }
     }
   },
   "scheduledPayments": {
