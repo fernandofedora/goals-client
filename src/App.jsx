@@ -49,13 +49,20 @@ function hasValidSession() {
   return true;
 }
 
+// Sends a signed-out visit to login, remembering the page it asked for so
+// login can bring it back there (e.g. the debt an email linked to).
+function ToLogin() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to="/login" replace state={{ from: { pathname, search, hash } }} />;
+}
+
 function ProtectedRoute({ children }) {
-  if (!hasValidSession()) return <Navigate to="/login" replace />;
+  if (!hasValidSession()) return <ToLogin />;
   return children;
 }
 
 function SuperAdminRoute({ children }) {
-  if (!hasValidSession()) return <Navigate to="/login" replace />;
+  if (!hasValidSession()) return <ToLogin />;
   try {
     const user = JSON.parse(localStorage.getItem('user') || 'null');
     if (!user?.isSuperAdmin) return <Navigate to="/" replace />;
@@ -69,7 +76,7 @@ function SuperAdminRoute({ children }) {
 // and users they granted access. The API enforces it too (403).
 function InvestmentsRoute({ children }) {
   const { hasAccess, checking } = useInvestmentsAccess();
-  if (!hasValidSession()) return <Navigate to="/login" replace />;
+  if (!hasValidSession()) return <ToLogin />;
   if (hasAccess) return children;
   if (checking) return null;
   return <Navigate to="/" replace />;

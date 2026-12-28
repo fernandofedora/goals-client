@@ -54,6 +54,29 @@ function onAuthPath() {
   return AUTH_PATHS.some((p) => window.location.pathname.startsWith(p));
 }
 
+/**
+ * Where to land after signing in: the page a signed-out visit was sent to
+ * login from (an email link, say), or home. `from` comes from router state,
+ * which a link from outside the app can't set; even so, only a path inside
+ * this app is accepted, never another origin or an auth page.
+ */
+export function safeReturnPath(from) {
+  if (!from || typeof from !== 'object') return '/';
+  const { pathname, search = '', hash = '' } = from;
+  if (
+    typeof pathname !== 'string' ||
+    typeof search !== 'string' ||
+    typeof hash !== 'string'
+  )
+    return '/';
+  // "//host" and "/\host" are read by browsers as another origin.
+  if (!pathname.startsWith('/') || pathname.startsWith('//') || pathname.includes('\\'))
+    return '/';
+  if (AUTH_PATHS.some((p) => pathname.startsWith(p))) return '/';
+  if ((search && !search.startsWith('?')) || (hash && !hash.startsWith('#'))) return '/';
+  return `${pathname}${search}${hash}`;
+}
+
 /** Consume (and clear) the one-shot expired-session notice flag. */
 export function consumeExpiredNotice() {
   try {
