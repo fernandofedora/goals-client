@@ -10,6 +10,7 @@ export default function SheetDialog({
   description,
   children,
   className,
+  onEscapeKeyDown,
 }) {
   const { t } = useTranslation();
   return (
@@ -17,6 +18,7 @@ export default function SheetDialog({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/40 z-50" />
         <Dialog.Content
+          onEscapeKeyDown={onEscapeKeyDown}
           // Without a description Radix needs an explicit undefined to skip its warning.
           {...(description ? {} : { 'aria-describedby': undefined })}
           className={cn(
