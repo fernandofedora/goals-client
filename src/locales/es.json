@@ -555,6 +555,39 @@
       "noDueDate": "Sin fecha límite",
       "more_one": "Y {{count}} más",
       "more_other": "Y {{count}} más"
+    },
+    "customize": {
+      "button": "Personalizar",
+      "title": "Personaliza tu vista",
+      "description": "Activa o desactiva tarjetas y arrástralas al orden que quieras. El resumen de arriba siempre se queda.",
+      "move": "Mover {{name}}",
+      "reset": "Restablecer",
+      "save": "Guardar cambios",
+      "saving": "Guardando…",
+      "saved": "Dashboard actualizado",
+      "saveFailed": "No se guardaron tus cambios. Revisa tu conexión e inténtalo de nuevo.",
+      "allHidden": "Todas las tarjetas están ocultas. Elige las que quieres ver.",
+      "dnd": {
+        "instructions": "Para mover una tarjeta, pulsa Espacio o Enter en su asa, muévela con las flechas arriba y abajo y vuelve a pulsar Espacio o Enter para soltarla. Pulsa Escape para cancelar.",
+        "picked": "Tomaste {{name}}. Está en la posición {{position}} de {{total}}.",
+        "over": "{{name}} se movió a la posición {{position}} de {{total}}.",
+        "dropped": "{{name}} quedó en la posición {{position}} de {{total}}.",
+        "cancelled": "Movimiento cancelado. {{name}} sigue en la posición {{position}} de {{total}}."
+      },
+      "cards": {
+        "netWorth": "Cuentas, inversiones y deudas al cierre de cada mes",
+        "incomeVsExpenses": "Barras por cada mes del año o del rango elegido",
+        "expenseCategories": "En qué se fue el gasto del periodo",
+        "incomeCategories": "De dónde vinieron los ingresos del periodo",
+        "topTags": "Gasto por etiqueta en los últimos 30 días",
+        "debts": "Lo que falta cobrar y pagar",
+        "budgetTracking": "El presupuesto del mes contra lo que gastaste",
+        "monthlyBalance": "Saldo inicial y final del mes",
+        "paymentMethods": "Cómo se repartió el gasto entre efectivo, tarjetas y cuentas",
+        "cardUsage": "Lo que gastaste con cada tarjeta de crédito",
+        "bankAccounts": "Saldo actual de cada cuenta",
+        "isolatedAccounts": "Cuentas que no suman en tus totales"
+      }
     }
   },
   "scheduledPayments": {
