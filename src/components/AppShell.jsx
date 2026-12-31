@@ -24,6 +24,11 @@ const COLLAPSED_PREF = 'sidebar.collapsed';
 const REPORT_ISSUE_URL =
   'https://github.com/fernandofedora/goals-client/issues/new?labels=bug,user-reported&title=%5BBUG%5D+Brief+description+of+the+error&body=%23%23+Problem+Description%0A%0A%3C!--+Describe+what+happened+--%3E%0A%0A%23%23+Steps+to+Reproduce%0A%0A1.+%0A2.+%0A3.+%0A%0A%23%23+Expected+Behavior%0A%0A%3C!--+What+did+you+expect+to+happen%3F+--%3E%0A';
 
+// The user guide, in the app's language (English at the root, Spanish in /es/).
+const HELP_URL = 'https://fernandofedora.github.io/goal-document/';
+const helpUrl = (language) =>
+  language?.startsWith('es') ? `${HELP_URL}es/` : HELP_URL;
+
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]';
 const ICON_BUTTON = cn(
@@ -316,6 +321,11 @@ export default function AppShell({ theme, onToggleTheme, children }) {
     ].filter(Boolean),
     [
       {
+        href: helpUrl(language),
+        label: t('nav.help'),
+        icon: 'help',
+      },
+      {
         href: REPORT_ISSUE_URL,
         label: t('nav.reportIssue'),
         icon: 'link',
@@ -464,6 +474,17 @@ export default function AppShell({ theme, onToggleTheme, children }) {
                     <NavIcon name="user" size={16} />
                     {t('nav.profile')}
                   </NavLink>
+                  <a
+                    href={helpUrl(language)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2 mx-1 rounded-md text-sm text-[var(--foreground)] hover:bg-[var(--muted)]"
+                  >
+                    <NavIcon name="help" size={16} />
+                    {t('nav.help')}
+                  </a>
                   <a
                     href={REPORT_ISSUE_URL}
                     target="_blank"
